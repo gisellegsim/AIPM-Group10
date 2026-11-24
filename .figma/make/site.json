@@ -1,0 +1,10 @@
+{
+  "description": "Helps SBB passengers check compensation eligibility, file travel disruption claims, choose a refund method, and track claim progress and history.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
