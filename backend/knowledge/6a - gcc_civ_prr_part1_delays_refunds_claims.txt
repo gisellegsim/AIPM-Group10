@@ -1,0 +1,117 @@
+=== SOURCE METADATA ===
+Title: 6a - General Conditions of Carriage for Rail Passengers (GCC-CIV/PRR) – PART 1 of 2:
+       scope, contract of carriage, delays, refunds, compensation, assistance, claims
+Issuer: International Rail Transport Committee (CIT), published by SBB
+URL: https://www.sbb.ch/content/dam/internet/sbb/downloads/en/support/erstattungen/GCC.pdf.sbbdownload.pdf
+Language: English
+Scope: INTERNATIONAL rail journeys (CIV Uniform Rules / EU Passenger Rights Regulation 2021/782).
+       Not the primary source for purely domestic Swiss journeys, which follow Swiss national law.
+Version: as read from the document: "Edition 14 December 2025" (the extraction also mentioned
+         "effective from 7 June 2023"; verify on the PDF).
+Length of original: approx. 15 pages
+Retrieved: 2026-10-06
+Extraction note: Faithful article-by-article paraphrase; text in "double quotes" is the original
+wording. Article numbers are the document's own. Part 2 (gcc_civ_prr_part2_other.txt) covers
+tickets, passenger obligations, personal injury, property, persons with reduced mobility,
+jurisdiction. Verify against the PDF before using in production.
+=========================
+
+
+## ART. 2 – CONDITIONS OF CARRIAGE
+
+- "The GCC-CIV/PRR cover general issues concerning the contractual relationship between passengers and carriers."
+- Special conditions of a carrier may derogate from the GCC-CIV/PRR only if they explicitly name the paragraph/point they derogate from.
+- Points 10.1 to 15 may only be derogated from in compliance with the PRR or the CIV Uniform Rules, unless the PRR does not apply (non-EU states or exempted services).
+- The GCC-CIV/PRR and the special conditions become part of the contract when it is concluded.
+
+## ART. 3 – STATUTORY BASIS
+
+- Carriage is subject to: (a) the CIV Uniform Rules (and RID for dangerous goods), and/or (b) EU Regulation 2021/782 (PRR), and/or (c) national law.
+- In multimodal transport, each mode is subject to its own provisions (without prejudice to Articles 1 and 31 CIV).
+
+
+## ART. 4 – CONTRACT OF CARRIAGE (single tickets, through tickets, separate contracts)
+
+4.1–4.4 Basic structure
+- The contract obliges the carrier(s) to carry the passenger from the point of departure to the destination.
+- The contract consists of: (a) the GCC-CIV/PRR, (b) special conditions, (c) the data on the ticket.
+- Special conditions prevail over the GCC-CIV/PRR; where special conditions conflict, the one more favourable to the passenger applies.
+- The ticket (paper or e-ticket) is prima facie evidence of the contract.
+- "One ticket represents one contract of carriage except for the cases covered in points 4.5, 4.6 and 4.7 below."
+
+4.5–4.7 Through tickets
+- A through ticket exists when tickets are bought in a single commercial transaction from a railway undertaking, unless they are marked as separate contracts and the passenger was told so before purchase.
+- Single commercial transaction: one or more tickets bought at the same time, through the same distribution channel, following a timetable proposal, with one payment.
+- NOT a single transaction if the customer splits the journey into segments on their own, or does not respect the connection times proposed in the timetable.
+- Transfers between stations (bus, tram, metro, taxi, bicycle, on foot) "Does not form part of the contract of carriage by rail" and are governed by the law applicable to that mode.
+- Multimodal carriage forms a single contract only if there is one ticket or the special conditions say so.
+
+
+## ART. 10 – DELAYS
+
+10.1 Train cancellations and anticipated delays (refund or re-routing)
+- If a cancellation, delay, or refused carriage of a bicycle leads to an expected arrival delay of 60 minutes or more, the passenger may:
+  "(a) demand a refund of the fare for the journey not made or for that part of the journey not made and/or the part made but no longer serving a purpose together with carriage back to the starting point of the journey free of charge, or (b) continue their journey, using a different route if necessary, at the earliest opportunity or at a later date at the passenger's convenience."
+- Return or continuation is provided by the carriers of the original contract, "under conditions comparable to the initial journey."
+- The carrier offers alternative transport, or, if agreed beforehand, the passenger organises it and the carrier reimburses reasonable costs.
+- 100-minute rule: "If the carrier does not communicate available re-routing options to the passengers within 100 minutes from the scheduled departure time of the delayed or cancelled service or the missed connection, the passengers are allowed to organise by themselves, their re-routing, nevertheless only by using providers of public transport services by rail, coach or bus. The carrier shall then reimburse the passengers for the necessary, appropriate and reasonable costs that they incur."
+- If the ticket also covers a return journey, only the outward portion of the fare is refunded.
+
+10.2 Delays sustained (compensation)
+- If the passenger arrives at the destination 60 minutes or more late and has not asked for a refund under 10.1(a), the carrier pays compensation of:
+    - "25% of the fare calculated in accordance with point 10.3.1 below" for a delay of 60 minutes or more;
+    - "50% of the fare calculated in accordance with point 10.3.1 below" for a delay of 120 minutes or more.
+- The exemptions in 10.5.1–10.5.2 apply.
+
+10.3 Handling of refunds and compensation
+- 10.3.1 Fare basis: the price of the ticket, or the total of a through ticket. Special conditions apply to reduced/promotional fares, season tickets and rail passes.
+- Included: reservations, supplements and ancillary charges. Excluded: service fees.
+- Payment: by vouchers, or at the passenger's request by bank transfer, credit note or cash.
+- Minimum: "As a rule, compensation will not be paid for amounts under 4 EUR per ticket."
+- 10.3.4 "Refunds and compensation are processed within a month of application to the appropriate contact point."
+- Financial transaction costs are borne by the carrier.
+
+10.4 Non-continuation of the journey the same day
+- Applies when, because of a cancellation, late running, missed connection or refused bicycle carriage, the journey cannot reasonably be continued the same day.
+- The carrier shall: "(a) subject to point 10.5.3 below, refund the reasonable costs of notifying persons awaiting those passengers and; (b) provide reasonable accommodation including the transfer necessary, or (c) refund the reasonable costs of accommodation including the transfer necessary."
+- Accommodation is limited to a maximum of three nights where the cause falls under 10.5.3.
+- Alternative transport (bus, metro, taxi, etc.) may be offered.
+
+10.5 Relief from liability for delays
+- 10.5.1 No compensation under 10.2 for journeys:
+  "(a) which are wholly performed outside the territory of a Member State of the EU, Switzerland and Norway; (b) which are performed partly outside the territory of a Member State of the EU, Switzerland and Norway, provided that the delay occurs outside those states; (c) which are exempted from the PRR; (d) which do not form part of the contract of carriage (bus, tram, metro, taxi, bicycle between railway stations in the same conurbation); (e) which are performed by another mode of transport (air, road, inland waterways or sea); in that case each mode of transport is subject to its own rules as far as liability for delays sustained is concerned."
+- 10.5.2 No compensation if the passenger was informed of the possible delay before buying the ticket, or if an alternative service/route leads to a delay of less than 60 minutes at the destination.
+- 10.5.3 Exemption (relevant to 10.4 notification costs and the three-night limit) if the delay was caused by:
+  "(a) circumstances not connected with the operation of the railway which the carrier, in spite of having taken the care required in the particular circumstances of the case, could not avoid and the consequences of which he was unable to prevent; (b) fault on the part of the passenger; (c) the behaviour of a third party which the carrier, in spite of having taken the care required in the particular circumstances of the case, could not avoid and the consequences of which he was unable to prevent; the infrastructure manager and other railway undertakings using the same railway infrastructure are not to be considered as third parties."
+
+
+## ART. 11 – ASSISTANCE IN CASE OF DELAYS OR CANCELLATION
+
+- Applies to a delay of 60 minutes or more, or a cancellation leading to such a delay.
+- "Carriers take all reasonable and proportionate action to assist passengers. As far as possible and having regard to the waiting time, this action will include the provision of refreshments and meals and, in accordance with point 10.4 above, the provision of accommodation and the organisation of alternative means of transport."
+- Special attention to persons with reduced mobility (see Art. 14, Part 2).
+
+
+## ART. 15 – CLAIMS AND COMPLAINTS
+
+15.1 Personal injury claims
+- Address to the carrier that performed the part of the carriage where the accident occurred (or the substitute carrier); with a through contract, also the first or last carrier, or the carrier with its principal place of business in the passenger's state of residence.
+- Deadline: "Within twelve months of becoming aware of the loss or damage."
+
+15.2 Other claims (delays, refunds, compensation, cancellations)
+- Address to the ticket issuer or any carrier performing the contract.
+- Deadline: "Within three months of the end of the rail journey."
+- Include: the original ticket, confirmation of the delay, and any other useful documents.
+- Carriers "Provide reasoned replies to passengers within one month of receiving them. If appropriate, carriers will pass claims or complaints on to the issuing undertaking, informing passengers that they have done so at the same time. Carriers to whom the claims or complaints are submitted or the issuing undertaking will then provide passengers with definitive replies within three months of receiving their claims or complaints."
+- Contact points: www.cit-rail.org and the carriers' websites.
+
+
+## ART. 16.1–16.2 – ACTIONS AND TIME LIMITS (delay-related)
+
+16.1 Who can be sued
+- For delays, cancellations and refunds: the "first or the last carrier or the carrier having performed the part of the carriage on which the event giving rise to the proceedings occurred."
+- "If the person entitled has a choice between several undertakings, his right to choose is extinguished as soon as he brings an action against one of them."
+
+16.2 Limitation of actions
+- Personal injury/death: three years (CIV Arts. 58–60). Luggage: one year.
+- Other actions (delays, missed connections, cancellations): "Governed by the carrier's special conditions of carriage or otherwise by the national law."
