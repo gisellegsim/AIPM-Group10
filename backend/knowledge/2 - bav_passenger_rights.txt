@@ -1,0 +1,103 @@
+=== SOURCE METADATA ===
+Title: 2 - Passenger rights (overview + sub-pages)
+Issuer: Federal Office of Transport (FOT / BAV / OFT), Swiss federal government
+URLs:
+  [A] https://www.bav.admin.ch/en/passenger-rights
+  [B] https://www.bav.admin.ch/en/compensation-and-refunds-for-public-transport-passengers
+  [C] https://www.bav.admin.ch/en/what-am-i-entitled-to-and-when
+  [D] https://www.bav.admin.ch/en/questions-and-answers-on-passenger-rights
+  [E] https://www.bav.admin.ch/en/making-a-complaint-to-the-federal-office-of-transport
+Language: English
+Scope: All public transport in Switzerland (rail, bus, tram; NOT cable railways or boats); some notes on international travel
+Retrieved: 2026-10-06
+Extraction note: Text in "double quotes" is the page's original wording. Other lines are close paraphrases
+of the page content. The letter in [brackets] after each section shows which page it comes from.
+Verify against the live pages before using in production.
+=========================
+
+
+## 1. OVERVIEW [A]
+
+- "Public transport passengers have a legal right to a ticket refund, compensation or assistance in the event of major delays or cancellations."
+- "passengers have a legal right to recompense from transport companies for cancellations or the delayed arrival of more than an hour to their destination."
+- Passengers are "entitled to a refund of 25% of the ticket price for delays of more than an hour and 50% for delays of more than two hours."
+- "There is no compensation for travel by cable railway or boat because these forms of transport are particularly affected by adverse weather conditions."
+- "The same applies to international coach travel on regular services: here, a delay in the scheduled departure time is the decisive factor."
+
+
+## 2. REFUND OPTIONS (instead of compensation) [C]
+
+- Before the journey starts: "cancel your journey before commencement and get a full refund of the ticket price".
+- After the journey has started: "return to your point of departure without any additional cost and get a full refund of the ticket price".
+- Partial journey: "get a refund on part of the journey if you decide not to continue with the part that is cancelled or delayed".
+
+
+## 3. COMPENSATION WHEN CONTINUING THE JOURNEY [B, C, D]
+
+### 3.1 Amounts
+- "25% of the ticket price for a delay of more than an hour" [C]
+- "50% of the ticket price for a delay of more than two hours" [C]
+
+### 3.2 Who is entitled
+- "All public transport passengers who have a valid ticket are entitled to compensation for a delayed arrival at their destination of more than an hour." [D]
+- Long-distance international coach passengers may claim if departure is delayed by more than two hours. [D]
+- Travelcard holders are also eligible. [B]
+
+### 3.3 Minimum amounts
+- Compensation is only paid if it exceeds CHF 5. [B, C, D]
+- In practice this means a minimum ticket price of CHF 20 for delays over one hour, or CHF 10 for delays over two hours. [B, C, D]
+
+### 3.4 How the ticket price is calculated
+- "The ticket price is the effective amount paid for a ticket. This applies also to tickets purchased with a half-fare travel card." [D]
+
+### 3.5 Travelcard holders (GA, point-to-point travelcards, etc.)
+- Travelcard holders must provide "reasonably convincing arguments supporting your claim" since they have no ticket for the specific journey. [C]
+- Detailed rules for travelcard holders are published at www.swisspass.ch/passenger-rights. [D]
+
+### 3.6 Unforeseen events
+- Q: Can compensation be refused if the delay was caused by unforeseen events? "No. The law clearly prohibits exceptions for such events." [D]
+
+### 3.7 Delay announced before purchase
+- Q: Am I entitled to compensation if the delay was announced before departure? "No, not if you purchased the ticket after the delay was announced." [D]
+
+### 3.8 Modes of transport
+- "You are entitled to the same compensation on buses, but not on cable railways or boats" due to weather sensitivity. [D]
+
+
+## 4. HOW TO CLAIM [B, D]
+
+- Use the online form on SwissPass.ch, or the paper form (available on SwissPass or at rail travel centres).
+- Paper forms are sent to:
+    SBB AG, SBB Contact Center, Fahrgastrechte, Postfach 176, 3900 Brig
+- SBB AG processes claims on behalf of all transport companies and credits justified amounts to a bank or postal account.
+- SBB Contact Center: 0848 44 66 88
+- Payment timeline: "transport company must generally pay the compensation within 30 days of submitting the claim" [C]; delays are possible during backlogs. [D]
+- Accepted forms of payment: "vouchers – providing they are valid indefinitely and for any destination – or cash payment". [C]
+
+
+## 5. ASSISTANCE DURING DELAYS [B, C, D]
+
+- "For delays of more than an hour, transport companies must also provide passengers with refreshments if these are readily available" [C]
+- "In the event of a delay of more than an hour, transport companies must provide their passengers with beverages or with suitable refreshments if the delay is longer, providing they are available on-board or at the station." [D]
+- Overnight accommodation must be offered when necessary. [D]
+- "Refunds and further forms of assistance are granted directly by the transport company responsible" [B]
+- "Transport companies are responsible for keeping their passengers informed before and during a journey." [D]
+
+
+## 6. INTERNATIONAL TRAVEL [D]
+
+- "The same rules apply for international rail travel as for rail travel within Switzerland", except that travel within the EU follows the relevant EU rules.
+- Passenger rights in Switzerland are described as comparable with those of the European Union since a revision that came into force on 1 January 2021 (as stated on the page).
+
+
+## 7. ACCIDENTS [D]
+
+- "If this happens, the transport company must make an advanced payment of CHF 40,000 to the passenger's family for expenses." Further compensation depends on the investigation. Applies only to passengers.
+
+
+## 8. COMPLAINTS TO THE FOT (if the transport company rejects a claim) [E]
+
+- Submit via the FOT online form, by email to passenger.rights@bav.admin.ch, or by post to: Bundesamt für Verkehr, 3003 Bern.
+- Include: "your personal data: surname, first name, address, telephone number and email address (optional)"; details of the delayed or cancelled journey with a copy of the ticket; the transport company's negative decision and your reasons for disagreeing.
+- "We will confirm receipt of your complaint within 7 days, either by email or post. On completion of the review we will inform you of our decision."
+- Complaints office of the transport companies: https://www.swisspass.ch/faq?lang=en#fahrgastrechte [A]
