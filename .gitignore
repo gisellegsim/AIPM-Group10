@@ -19,12 +19,3 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
-
-# Keep the settings template (everything else matching .env* stays ignored)
-!.env.example
-
-# Python
-__pycache__/
-*.pyc
-.venv/
-backend/eval/results/

@@ -1,0 +1,548 @@
+<section id="59:667" name="Final Screens" x="20389" y="13809" width="10525" height="5509">
+  <frame id="59:668" name="A" x="819" y="917" width="849" height="1838">
+    <rounded-rectangle id="59:669" name="Rectangle 474" x="0" y="103.2216796875" width="849" height="1734.7783203125" />
+    <text id="59:670" name="SBB Chat" x="34.31406784057617" y="130.3883514404297" width="154" height="92" />
+    <rounded-rectangle id="59:671" name="Rectangle 476" x="43.326171875" y="1532.3515625" width="761.09765625" height="149.4345703125" />
+    <rounded-rectangle id="59:672" name="Rectangle 18" x="80" y="1141.41064453125" width="298.984375" height="52" />
+    <text id="59:673" name="Compensation Claim" x="100" y="1152.41064453125" width="260" height="28" />
+    <rounded-rectangle id="59:674" name="Rectangle 475" x="80" y="1077.37646484375" width="421.71484375" height="52" />
+    <text id="59:675" name="Information on data protection" x="99.357421875" y="1089.37646484375" width="383" height="28" />
+    <rounded-rectangle id="59:676" name="Rectangle 475" x="518.29296875" y="1077.37646484375" width="204.099609375" height="52" />
+    <text id="59:677" name="Terms of use" x="537.650390625" y="1089.37646484375" width="161" height="28" />
+    <text id="59:678" name="Hello, here&#39;s your digital assistant." x="80.166015625" y="482.251953125" width="584" height="184" />
+    <text id="59:679" name="I answer any questions you have about SBB. My answers come from verified sources, but are generated using artificial intelligence." x="80.166015625" y="693.80322265625" width="682" height="248" />
+    <text id="59:680" name="How can I help you?" x="80.166015625" y="974.41064453125" width="335" height="62" />
+    <text id="59:681" name="Enter a message..." x="80.166015625" y="1575.029296875" width="289" height="62" />
+    <vector id="59:682" name="Vector 29" x="732.703125" y="1599.271484375" width="8.529296875" height="17.05859375" />
+    <vector id="59:683" name="Vector 30" x="714.69140625" y="1607.80078125" width="26.541015625" height="0" />
+    <ellipse id="59:684" name="Ellipse 10" x="689.888671875" y="1568.35546875" width="77.486328125" height="77.486328125" />
+    <frame id="59:685" name="Group 41" x="744.001953125" y="137.859375" width="69.751953125" height="67.6884765625" />
+  </frame>
+  <text id="59:690" name="If the user&#39;s message contains all required details: B → C1 → D If the user&#39;s message contains only some of the required details: B → C1 → C2 → D" x="819" y="2960" width="1078.291015625" height="736" />
+  <frame id="59:691" name="B" x="1821" y="917" width="849" height="1838">
+    <rounded-rectangle id="59:692" name="Rectangle 474" x="0" y="103.2216796875" width="849" height="1734.7783203125" />
+    <text id="59:693" name="SBB Compensation Claim" x="34.31406784057617" y="130.3883514404297" width="397" height="92" />
+    <rounded-rectangle id="59:694" name="Rectangle 476" x="43.326171875" y="1532.3515625" width="761.09765625" height="149.4345703125" />
+    <text id="59:695" name="Tell us what happened." x="80.166015625" y="482.25244140625" width="397" height="184" />
+    <text id="59:696" name="We&#39;re sorry for the disruption. Tell us what happened in your own words." x="80.166015625" y="693.802734375" width="523.21484375" height="186" />
+    <text id="59:697" name="Enter a message..." x="80.166015625" y="1575.029296875" width="289" height="62" />
+    <vector id="59:698" name="Vector 29" x="732.703125" y="1599.271484375" width="8.529296875" height="17.05859375" />
+    <vector id="59:699" name="Vector 30" x="714.69140625" y="1607.80078125" width="26.541015625" height="0" />
+    <ellipse id="59:700" name="Ellipse 10" x="689.888671875" y="1568.35546875" width="77.486328125" height="77.486328125" />
+    <frame id="59:701" name="Group 41" x="744.001953125" y="137.859375" width="69.751953125" height="67.6884765625" />
+    <frame id="59:706" name="Group 42" x="53.326171875" y="1743.2900390625" width="331.84423828125" height="39.8267936706543">
+      <text id="59:707" name="Powered by" x="53.32568359375" y="1749.5508847236633" width="144" height="27" />
+      <vector id="59:708" name="Vector" x="209.982421875" y="1743.2900390625" width="175.18800354003906" height="39.8267936706543" />
+    </frame>
+  </frame>
+  <frame id="59:709" name="C1" x="2823" y="917" width="849" height="1838">
+    <rounded-rectangle id="59:710" name="Rectangle 474" x="0" y="103.2216796875" width="849" height="1734.7783203125" />
+    <text id="59:711" name="SBB Compensation Claim" x="34.31406784057617" y="130.3883514404297" width="397" height="92" />
+    <rounded-rectangle id="59:712" name="Rectangle 476" x="43.326171875" y="1532.3515625" width="465.51171875" height="149.4345703125" />
+    <rounded-rectangle id="59:713" name="Rectangle 477" x="528.837890625" y="1532.3515625" width="250.041015625" height="149.4345703125" />
+    <text id="59:714" name="Enter a message..." x="80.166015625" y="1575.029296875" width="289" height="62" />
+    <frame id="59:715" name="Group 64" x="394.8076171875" y="1568.35546875" width="77.486328125" height="77.486328125" />
+    <frame id="59:719" name="Group 41" x="744.001953125" y="137.859375" width="69.751953125" height="67.6884765625" />
+    <frame id="59:724" name="Group 42" x="53.326171875" y="1743.2900390625" width="331.84423828125" height="39.8267936706543">
+      <text id="59:725" name="Powered by" x="53.32568359375" y="1749.5508847236633" width="144" height="27" />
+      <vector id="59:726" name="Vector" x="209.982421875" y="1743.2900390625" width="175.18800354003906" height="39.8267936706543" />
+    </frame>
+    <frame id="59:727" name="Group 57" x="130.390625" y="285.5478515625" width="648.48828125" height="275.169921875">
+      <rounded-rectangle id="59:728" name="Rectangle 481" x="130.390625" y="285.5478515625" width="648.48828125" height="275.169921875" />
+      <text id="59:729" name="My train from Geneva to Bern was delayed by 98 minutes today. I travelled with a half fare ticket, am I eligible for compensation?" x="162.05078125" y="307.744140625" width="554" height="216" />
+    </frame>
+    <frame id="59:730" name="Group 63" x="44.341796875" y="620.7177734375" width="624.91015625" height="685">
+      <text id="59:731" name="You’re eligible for CHF 9.60" x="44.341796875" y="775.7177734375" width="614" height="54" />
+      <text id="59:732" name="Thought for 16 Secs...." x="44.341796875" y="620.7177734375" width="222" height="38" />
+      <frame id="59:733" name="Group 56" x="44.341796875" y="678.7177734375" width="289.921875" height="57">
+        <text id="59:734" name="High confidence" x="177.263671875" y="678.7177734375" width="157" height="57" />
+        <frame id="59:735" name="Group 55" x="44.341796875" y="678.7177734375" width="112.922119140625" height="57">
+          <rounded-rectangle id="59:736" name="Rectangle 482" x="44.341796875" y="678.7177734375" width="112.922119140625" height="56.99983215332031" />
+          <text id="59:737" name="Eligible" x="61.302734375" y="678.7177734375" width="79" height="57" />
+        </frame>
+      </frame>
+      <text id="59:738" name="Your 98-minute delay falls within 25% compensation bracket. You can submit your claim within 30 days." x="53.326171875" y="869.7177734375" width="615.92578125" height="162" />
+      <frame id="59:739" name="Group 61" x="50.36328125" y="1071.7177734375" width="607.978515625" height="234">
+        <frame id="59:740" name="Group 58" x="53.1796875" y="1083.7177734375" width="585.36962890625" height="54">
+          <text id="59:741" name="DELAY" x="53.1796875" y="1083.7177734375" width="103.33077239990234" height="54" />
+          <text id="59:742" name="98 Min" x="535.21875" y="1083.7177734375" width="103.33077239990234" height="54" />
+        </frame>
+        <frame id="59:743" name="Group 59" x="53.1796875" y="1161.7177734375" width="585.36962890625" height="54">
+          <text id="59:744" name="25%" x="535.21875" y="1161.7177734375" width="103.33077239990234" height="54" />
+          <text id="59:745" name="RATE" x="53.1796875" y="1161.7177734375" width="103.33077239990234" height="54" />
+        </frame>
+        <frame id="59:746" name="Group 60" x="53.1796875" y="1239.7177734375" width="585.36962890625" height="54">
+          <text id="59:747" name="29 Dec" x="535.21875" y="1239.7177734375" width="103.33077239990234" height="54" />
+          <text id="59:748" name="SUBMIT BY" x="53.1796875" y="1239.7177734375" width="177.91038513183594" height="54" />
+        </frame>
+        <vector id="59:749" name="Vector 40" x="50.36328125" y="1071.7177734375" width="607.978515625" height="0" />
+        <vector id="59:750" name="Vector 41" x="50.36328125" y="1149.7177734375" width="607.978515625" height="0" />
+        <vector id="59:751" name="Vector 42" x="50.36328125" y="1227.7177734375" width="607.978515625" height="0" />
+        <vector id="59:752" name="Vector 43" x="50.36328125" y="1305.7177734375" width="607.978515625" height="0" />
+      </frame>
+    </frame>
+    <frame id="59:753" name="Group 62" x="50.36328125" y="1345.7177734375" width="309.095703125" height="52">
+      <rounded-rectangle id="59:754" name="Rectangle 475" x="50.36328125" y="1345.7177734375" width="142.953125" height="52" />
+      <rounded-rectangle id="59:755" name="Rectangle 476" x="206.220703125" y="1345.7177734375" width="153.23828125" height="52" />
+      <text id="59:756" name="Sources" x="71.33984375" y="1357.7177734375" width="101" height="28" />
+      <text id="59:757" name="End Chat" x="227.197265625" y="1357.7177734375" width="115" height="28" />
+    </frame>
+    <text id="59:758" name="Claim" x="590.859375" y="1580.06884765625" width="134" height="54" />
+  </frame>
+  <frame id="59:759" name="D" x="3871.201171875" y="917" width="849" height="1838">
+    <rounded-rectangle id="59:760" name="Rectangle 474" x="0" y="103.2216796875" width="849" height="1734.7783203125" />
+    <text id="59:761" name="Journey" x="67.625" y="333.7421875" width="77" height="38" />
+    <text id="59:762" name="Ticket" x="289.375" y="333.7421875" width="58" height="38" />
+    <text id="59:763" name="Payment" x="489.125" y="333.7421875" width="83" height="38" />
+    <text id="59:764" name="Done" x="717.875" y="333.7421875" width="50" height="38" />
+    <text id="59:765" name="SBB Compensation Claim" x="34.31406784057617" y="130.3883514404297" width="397" height="92" />
+    <frame id="59:766" name="Group 41" x="744.001953125" y="137.859375" width="69.751953125" height="67.6884765625" />
+    <frame id="59:771" name="Group 42" x="53.326171875" y="1743.2900390625" width="331.84423828125" height="39.8267936706543">
+      <text id="59:772" name="Powered by" x="53.32568359375" y="1749.5508847236633" width="144" height="27" />
+      <vector id="59:773" name="Vector" x="209.982421875" y="1743.2900390625" width="175.18800354003906" height="39.8267936706543" />
+    </frame>
+    <rounded-rectangle id="59:774" name="Rectangle 483" x="0" y="313.15234375" width="212.25" height="5.080078125" />
+    <rounded-rectangle id="59:775" name="Rectangle 484" x="212.25" y="313.15234375" width="212.25" height="5.080078125" />
+    <rounded-rectangle id="59:776" name="Rectangle 485" x="424.5" y="313.15234375" width="212.25" height="5.080078125" />
+    <rounded-rectangle id="59:777" name="Rectangle 486" x="636.75" y="313.15234375" width="212.25" height="5.080078125" />
+    <frame id="59:778" name="Group 74" x="43.125" y="451.7421875" width="761.09765625" height="934.5439453125">
+      <text id="59:779" name="STEP 1 OF 4" x="43.125" y="451.7421875" width="241.880859375" height="54" />
+      <text id="59:780" name="Confirm your Journey" x="43.125" y="525.7421875" width="489" height="54" />
+      <text id="59:781" name="We prefilled these details from our conversation." x="43.125" y="599.7421875" width="733.560546875" height="54" />
+      <text id="59:782" name="Passenger" x="43.125" y="1076.2861328125" width="733.560546875" height="54" />
+      <frame id="59:783" name="Group 49" x="43.125" y="713.7421875" width="761.09765625" height="302.5439453125">
+        <rounded-rectangle id="59:784" name="Rectangle 478" x="43.125" y="713.7421875" width="761.09765625" height="302.5439453125" />
+        <text id="59:785" name="Geneva" x="138.650390625" y="733.26953125" width="112" height="62" />
+        <text id="59:786" name="12:05" x="643.685546875" y="733.26953125" width="83" height="62" />
+        <text id="59:787" name="15:47" x="643.685546875" y="839.962890625" width="83" height="62" />
+        <text id="59:788" name="Bern" x="138.650390625" y="837.71875" width="70" height="62" />
+        <text id="59:789" name="Tuesday 13.10.2026 | 97 min delay" x="138.650390625" y="939.6201171875" width="492" height="62" />
+        <frame id="59:790" name="Group 45" x="77.421875" y="750.9638671875" width="26.611328125" height="131.060546875" />
+        <vector id="59:794" name="Vector 34" x="134.51390838623047" y="819.73828125" width="669.708984375" height="0.00006119783756730612" />
+        <vector id="59:795" name="Vector 35" x="134.51390838623047" y="922.1875" width="669.708984375" height="0.00006119783756730612" />
+      </frame>
+      <rounded-rectangle id="59:796" name="Rectangle 478" x="43.125" y="1150.2861328125" width="761.09765625" height="108" />
+      <text id="59:797" name="Bianchi Matteo" x="77.421875" y="1177.2861328125" width="615.92578125" height="54" />
+      <frame id="59:798" name="Group 65" x="43.125" y="1278.2861328125" width="761.09765625" height="108">
+        <rounded-rectangle id="59:799" name="Rectangle 487" x="43.125" y="1278.2861328125" width="761.09765625" height="108" />
+        <text id="59:800" name="Add more" x="335.158203125" y="1305.2861328125" width="149.494140625" height="54" />
+      </frame>
+    </frame>
+    <rounded-rectangle id="59:801" name="Rectangle 476" x="43.025390625" y="1532.3515625" width="761.09765625" height="149.4345703125" />
+    <text id="59:802" name="Select your Ticket" x="79.865234375" y="1575.029296875" width="315" height="62" />
+    <frame id="59:803" name="Group 66" x="701.119140625" y="1595.0068359375" width="39.8115234375" height="25.587890625" />
+  </frame>
+  <frame id="59:806" name="E" x="4821.1015625" y="917" width="849" height="1838">
+    <rounded-rectangle id="59:807" name="Rectangle 474" x="0" y="103.2216796875" width="849" height="1734.7783203125" />
+    <text id="59:808" name="Journey" x="67.625" y="333.7421875" width="77" height="38" />
+    <text id="59:809" name="Ticket" x="289.375" y="333.7421875" width="58" height="38" />
+    <text id="59:810" name="Payment" x="489.125" y="333.7421875" width="83" height="38" />
+    <text id="59:811" name="Done" x="717.875" y="333.7421875" width="50" height="38" />
+    <text id="59:812" name="SBB Compensation Claim" x="34.31406784057617" y="130.3883514404297" width="397" height="92" />
+    <frame id="59:813" name="Group 41" x="744.001953125" y="137.859375" width="69.751953125" height="67.6884765625" />
+    <frame id="59:818" name="Group 42" x="53.326171875" y="1743.2900390625" width="331.84423828125" height="39.8267936706543">
+      <text id="59:819" name="Powered by" x="53.32568359375" y="1749.5508847236633" width="144" height="27" />
+      <vector id="59:820" name="Vector" x="209.982421875" y="1743.2900390625" width="175.18800354003906" height="39.8267936706543" />
+    </frame>
+    <rounded-rectangle id="59:821" name="Rectangle 483" x="0" y="313.15234375" width="212.25" height="5.080078125" />
+    <rounded-rectangle id="59:822" name="Rectangle 484" x="212.25" y="313.15234375" width="212.25" height="5.080078125" />
+    <rounded-rectangle id="59:823" name="Rectangle 485" x="424.5" y="313.15234375" width="212.25" height="5.080078125" />
+    <rounded-rectangle id="59:824" name="Rectangle 486" x="636.75" y="313.15234375" width="212.25" height="5.080078125" />
+    <rounded-rectangle id="59:825" name="Rectangle 476" x="43.125" y="1532.3515625" width="761.09765625" height="149.4345703125" />
+    <text id="59:826" name="Continue to Payment" x="79.96484375" y="1575.029296875" width="365" height="62" />
+    <frame id="59:827" name="Group 66" x="701.2197265625" y="1595.0068359375" width="39.8115234375" height="25.587890625" />
+    <frame id="59:830" name="Group 75" x="43.1259765625" y="451.7421875" width="733.560546875" height="925">
+      <text id="59:831" name="STEP 2 OF 4" x="43.1259765625" y="451.7421875" width="241.880859375" height="54" />
+      <text id="59:832" name="Confirm your Ticket" x="43.1259765625" y="525.7421875" width="445" height="54" />
+      <text id="59:833" name="We found a valid Half Fare Travelcard. Used a different ticket? Upload your ticket details below." x="43.1259765625" y="599.7421875" width="733.560546875" height="96" />
+      <frame id="59:834" name="Group 73" x="43.1259765625" y="755.7421875" width="615.533203125" height="621">
+        <text id="59:835" name="or" x="43.1259765625" y="1176.7421875" width="77" height="52" />
+        <frame id="59:836" name="Group 71" x="43.1259765625" y="755.7421875" width="615.533203125" height="381">
+          <rounded-rectangle id="59:837" name="matteo bianchi 1" x="43.1259765625" y="755.7421875" width="614.33642578125" height="381" />
+          <vector id="59:838" name="Vector 44" x="651.5595703125" y="1010.966796875" width="7.099637508392334" height="51.771400451660156" />
+        </frame>
+        <frame id="59:839" name="Group 72" x="43.1259765625" y="1268.7421875" width="615.533203125" height="108">
+          <rounded-rectangle id="59:840" name="Rectangle 478" x="43.1259765625" y="1268.7421875" width="615.533203125" height="108" />
+          <text id="59:841" name="Enter Ticket Number" x="77.4228515625" y="1295.7421875" width="550.1875" height="54" />
+        </frame>
+      </frame>
+    </frame>
+    <text id="59:842" name="Back" x="357.46875" y="1436.2861328125" width="134.064453125" height="54" />
+  </frame>
+  <frame id="59:843" name="F1" x="5771" y="917" width="849" height="1838">
+    <rounded-rectangle id="59:844" name="Rectangle 474" x="0" y="103.2216796875" width="849" height="1734.7783203125" />
+    <text id="59:845" name="You can withdraw funds from your SBB wallet at any time." x="126.322265625" y="1139.833984375" width="596.353515625" height="54" />
+    <text id="59:846" name="SBB Compensation Claim" x="34.31406784057617" y="130.3883514404297" width="397" height="92" />
+    <frame id="59:847" name="Group 41" x="744.001953125" y="137.859375" width="69.751953125" height="67.6884765625" />
+    <frame id="59:852" name="Group 42" x="53.326171875" y="1743.2900390625" width="331.84423828125" height="39.8267936706543">
+      <text id="59:853" name="Powered by" x="53.32568359375" y="1749.5508847236633" width="144" height="27" />
+      <vector id="59:854" name="Vector" x="209.982421875" y="1743.2900390625" width="175.18800354003906" height="39.8267936706543" />
+    </frame>
+    <rounded-rectangle id="59:855" name="Rectangle 476" x="43.125" y="1532.3515625" width="761.09765625" height="149.4345703125" />
+    <text id="59:856" name="Finalize" x="79.96484375" y="1575.029296875" width="133" height="62" />
+    <frame id="59:857" name="Group 66" x="701.2197265625" y="1595.0068359375" width="39.8115234375" height="25.587890625" />
+    <frame id="59:860" name="Group 76" x="43.1240234375" y="441.76171875" width="761.09765625" height="647.6640625">
+      <text id="59:861" name="STEP 3 OF 4" x="43.1240234375" y="441.76171875" width="241.880859375" height="54" />
+      <text id="59:862" name="Choose how to receive your CHF 9.60" x="43.1240234375" y="515.76171875" width="618" height="120" />
+      <frame id="59:863" name="Group 49" x="43.1240234375" y="695.76171875" width="761.09765625" height="200.84765625">
+        <rounded-rectangle id="59:864" name="Rectangle 478" x="43.1240234375" y="695.76171875" width="761.09765625" height="200.84765625" />
+      </frame>
+      <frame id="59:865" name="Group 68" x="43.1240234375" y="916.609375" width="761.09765625" height="172.81640625">
+        <rounded-rectangle id="59:866" name="Rectangle 478" x="43.1240234375" y="916.609375" width="761.09765625" height="172.81640625" />
+      </frame>
+      <frame id="59:867" name="Group 69" x="78.4189453125" y="947.017578125" width="531.431640625" height="112">
+        <text id="59:868" name="Bank Account" x="139.6474609375" y="947.017578125" width="221" height="62" />
+        <ellipse id="59:869" name="Ellipse 12" x="78.4189453125" y="964.7119140625" width="26.611328125" height="26.611328125" />
+        <text id="59:870" name="Arrives within 7-10 business days" x="139.6474609375" y="1005.017578125" width="470.203125" height="54" />
+      </frame>
+      <frame id="59:871" name="Group 70" x="78.4189453125" y="738.185546875" width="688.59765625" height="116">
+        <text id="59:872" name="SBB Wallet" x="139.6474609375" y="738.185546875" width="173" height="62" />
+        <ellipse id="59:873" name="Ellipse 11" x="78.4189453125" y="755.8798828125" width="26.611328125" height="26.611328125" />
+        <text id="59:874" name="Instant • Ready to use on your next journey" x="139.6474609375" y="800.185546875" width="470.203125" height="54" />
+        <frame id="59:875" name="Group 67" x="608.7802734375" y="740.685546875" width="158.236328125" height="57">
+          <rounded-rectangle id="59:876" name="Rectangle 482" x="608.7802734375" y="748.982421875" width="158.236328125" height="40.40641784667969" />
+          <text id="59:877" name="RECOMMENDED" x="621.3974609375" y="740.685546875" width="133" height="57" />
+        </frame>
+      </frame>
+    </frame>
+    <text id="59:878" name="Journey" x="67.826171875" y="333.7421875" width="77" height="38" />
+    <text id="59:879" name="Ticket" x="289.576171875" y="333.7421875" width="58" height="38" />
+    <text id="59:880" name="Payment" x="489.326171875" y="333.7421875" width="83" height="38" />
+    <text id="59:881" name="Done" x="718.076171875" y="333.7421875" width="50" height="38" />
+    <rounded-rectangle id="59:882" name="Rectangle 483" x="0.201171875" y="313.15234375" width="212.25" height="5.080078125" />
+    <rounded-rectangle id="59:883" name="Rectangle 484" x="212.451171875" y="313.15234375" width="212.25" height="5.080078125" />
+    <rounded-rectangle id="59:884" name="Rectangle 485" x="424.701171875" y="313.15234375" width="212.25" height="5.080078125" />
+    <rounded-rectangle id="59:885" name="Rectangle 486" x="636.951171875" y="313.15234375" width="212.25" height="5.080078125" />
+    <text id="59:886" name="Back" x="357.5703125" y="1436.2861328125" width="134.064453125" height="54" />
+  </frame>
+  <frame id="59:887" name="F2" x="5771" y="2960" width="849" height="1838">
+    <rounded-rectangle id="59:888" name="Rectangle 474" x="0" y="103.2216796875" width="849" height="1734.7783203125" />
+    <frame id="59:889" name="Group 78" x="116.734375" y="1125.76171875" width="615.533203125" height="108">
+      <rounded-rectangle id="59:890" name="Rectangle 478" x="116.734375" y="1125.76171875" width="615.533203125" height="108" />
+      <text id="59:891" name="IBAN*" x="146.998046875" y="1152.76171875" width="550.1875" height="54" />
+    </frame>
+    <frame id="59:892" name="Group 79" x="116.734375" y="1253.76171875" width="615.533203125" height="108">
+      <rounded-rectangle id="59:893" name="Rectangle 478" x="116.734375" y="1253.76171875" width="615.533203125" height="108" />
+      <text id="59:894" name="Account Holder" x="146.998046875" y="1280.76171875" width="550.1875" height="54" />
+    </frame>
+    <text id="59:895" name="SBB Compensation Claim" x="34.31406784057617" y="130.3883514404297" width="397" height="92" />
+    <frame id="59:896" name="Group 41" x="744.001953125" y="137.859375" width="69.751953125" height="67.6884765625" />
+    <frame id="59:901" name="Group 42" x="53.326171875" y="1743.2900390625" width="331.84423828125" height="39.8267936706543">
+      <text id="59:902" name="Powered by" x="53.32568359375" y="1749.5508847236633" width="144" height="27" />
+      <vector id="59:903" name="Vector" x="209.982421875" y="1743.2900390625" width="175.18800354003906" height="39.8267936706543" />
+    </frame>
+    <rounded-rectangle id="59:904" name="Rectangle 476" x="43.125" y="1532.3515625" width="761.09765625" height="149.4345703125" />
+    <text id="59:905" name="Finalize" x="79.96484375" y="1575.029296875" width="133" height="62" />
+    <frame id="59:906" name="Group 66" x="701.2197265625" y="1595.0068359375" width="39.8115234375" height="25.587890625" />
+    <text id="59:909" name="STEP 3 OF 4" x="43.1240234375" y="441.76171875" width="241.880859375" height="54" />
+    <text id="59:910" name="Choose how to receive your CHF 9.60" x="43.1240234375" y="515.76171875" width="618" height="120" />
+    <frame id="59:911" name="Group 49" x="43.125" y="695.76171875" width="761.09765625" height="170">
+      <rounded-rectangle id="59:912" name="Rectangle 478" x="43.125" y="695.76171875" width="761.09765625" height="170" />
+    </frame>
+    <frame id="59:913" name="Group 77" x="43.125" y="885.76171875" width="761.09765625" height="200">
+      <frame id="59:914" name="Group 68" x="43.125" y="885.76171875" width="761.09765625" height="200">
+        <rounded-rectangle id="59:915" name="Rectangle 478" x="43.125" y="885.76171875" width="761.09765625" height="200" />
+      </frame>
+      <frame id="59:916" name="Group 69" x="78.41796875" y="929.76171875" width="531.431640625" height="112">
+        <text id="59:917" name="Bank Account" x="139.646484375" y="929.76171875" width="221" height="62" />
+        <ellipse id="59:918" name="Ellipse 12" x="78.41796875" y="947.4560546875" width="26.611328125" height="26.611328125" />
+        <text id="59:919" name="Arrives within 7-10 business days" x="139.646484375" y="987.76171875" width="470.203125" height="54" />
+      </frame>
+    </frame>
+    <frame id="59:920" name="Group 70" x="78.4189453125" y="722.76171875" width="688.59765625" height="116">
+      <text id="59:921" name="SBB Wallet" x="139.6474609375" y="722.76171875" width="173" height="62" />
+      <ellipse id="59:922" name="Ellipse 11" x="78.4189453125" y="740.4560546875" width="26.611328125" height="26.611328125" />
+      <text id="59:923" name="Instant • Ready to use on your next journey" x="139.6474609375" y="784.76171875" width="470.203125" height="54" />
+      <frame id="59:924" name="Group 67" x="608.7802734375" y="725.26171875" width="158.236328125" height="57">
+        <rounded-rectangle id="59:925" name="Rectangle 482" x="608.7802734375" y="733.55859375" width="158.236328125" height="40.40641784667969" />
+        <text id="59:926" name="RECOMMENDED" x="621.3974609375" y="725.26171875" width="133" height="57" />
+      </frame>
+    </frame>
+    <text id="59:927" name="Journey" x="67.826171875" y="333.7421875" width="77" height="38" />
+    <text id="59:928" name="Ticket" x="289.576171875" y="333.7421875" width="58" height="38" />
+    <text id="59:929" name="Payment" x="489.326171875" y="333.7421875" width="83" height="38" />
+    <text id="59:930" name="Done" x="718.076171875" y="333.7421875" width="50" height="38" />
+    <rounded-rectangle id="59:931" name="Rectangle 483" x="0.201171875" y="313.15234375" width="212.25" height="5.080078125" />
+    <rounded-rectangle id="59:932" name="Rectangle 484" x="212.451171875" y="313.15234375" width="212.25" height="5.080078125" />
+    <rounded-rectangle id="59:933" name="Rectangle 485" x="424.701171875" y="313.15234375" width="212.25" height="5.080078125" />
+    <rounded-rectangle id="59:934" name="Rectangle 486" x="636.951171875" y="313.15234375" width="212.25" height="5.080078125" />
+    <text id="59:935" name="Back" x="357.5703125" y="1426.2861328125" width="134.064453125" height="54" />
+  </frame>
+  <frame id="59:936" name="G" x="6720.8984375" y="917" width="849" height="1838">
+    <rounded-rectangle id="59:937" name="Rectangle 474" x="0" y="103.2216796875" width="849" height="1734.7783203125" />
+    <text id="59:938" name="SBB Compensation Claim" x="34.31406784057617" y="130.3883514404297" width="397" height="92" />
+    <frame id="59:939" name="Group 41" x="744.001953125" y="137.859375" width="69.751953125" height="67.6884765625" />
+    <frame id="59:944" name="Group 42" x="53.326171875" y="1743.2900390625" width="331.84423828125" height="39.8267936706543">
+      <text id="59:945" name="Powered by" x="53.32568359375" y="1749.5508847236633" width="144" height="27" />
+      <vector id="59:946" name="Vector" x="209.982421875" y="1743.2900390625" width="175.18800354003906" height="39.8267936706543" />
+    </frame>
+    <rounded-rectangle id="59:947" name="Rectangle 476" x="43.125" y="1532.3515625" width="761.09765625" height="149.4345703125" />
+    <text id="59:948" name="Submit Claim" x="314.5" y="1575.029296875" width="233" height="62" />
+    <text id="59:949" name="STEP 4 OF 4" x="43.1240234375" y="441.76171875" width="241.880859375" height="54" />
+    <text id="59:950" name="Review and Submit" x="43.125" y="515.76171875" width="435" height="60" />
+    <text id="59:951" name="Journey" x="67.826171875" y="333.7421875" width="77" height="38" />
+    <text id="59:952" name="Ticket" x="289.576171875" y="333.7421875" width="58" height="38" />
+    <text id="59:953" name="Payment" x="489.326171875" y="333.7421875" width="83" height="38" />
+    <text id="59:954" name="Done" x="718.076171875" y="333.7421875" width="50" height="38" />
+    <rounded-rectangle id="59:955" name="Rectangle 483" x="0.201171875" y="313.15234375" width="212.25" height="5.080078125" />
+    <rounded-rectangle id="59:956" name="Rectangle 484" x="212.451171875" y="313.15234375" width="212.25" height="5.080078125" />
+    <rounded-rectangle id="59:957" name="Rectangle 485" x="424.701171875" y="313.15234375" width="212.25" height="5.080078125" />
+    <rounded-rectangle id="59:958" name="Rectangle 486" x="636.951171875" y="313.15234375" width="212.25" height="5.080078125" />
+    <text id="59:959" name="Back" x="357.5703125" y="1436.2861328125" width="134.064453125" height="54" />
+    <frame id="59:960" name="Group 91" x="43.125" y="635.76171875" width="761.098388671875" height="564">
+      <frame id="59:961" name="Group 80" x="45.94140625" y="655.76171875" width="758.281982421875" height="54">
+        <text id="59:962" name="Journey" x="45.94140625" y="655.76171875" width="103.33077239990234" height="54" />
+        <text id="59:963" name="Geneva → Bern" x="585.4765625" y="655.76171875" width="218.74679565429688" height="54" />
+      </frame>
+      <frame id="59:964" name="Group 82" x="45.94140625" y="843.76171875" width="758.281982421875" height="54">
+        <text id="59:965" name="Travel Date" x="45.94140625" y="843.76171875" width="174.826171875" height="54" />
+        <text id="59:966" name="13.10.2026" x="585.4765625" y="843.76171875" width="218.74679565429688" height="54" />
+      </frame>
+      <frame id="59:967" name="Group 81" x="45.94140625" y="749.76171875" width="758.281982421875" height="54">
+        <text id="59:968" name="Passanger" x="45.94140625" y="749.76171875" width="151.384765625" height="54" />
+        <text id="59:969" name="Bianchi Matteo" x="585.4765625" y="749.76171875" width="218.74679565429688" height="54" />
+      </frame>
+      <frame id="59:970" name="Group 83" x="45.94140625" y="937.76171875" width="758.281982421875" height="54">
+        <text id="59:971" name="Delay" x="45.94140625" y="937.76171875" width="187.35546875" height="54" />
+        <text id="59:972" name="97 minutes" x="585.4765625" y="937.76171875" width="218.74679565429688" height="54" />
+      </frame>
+      <frame id="59:973" name="Group 84" x="45.94140625" y="1031.76171875" width="758.281982421875" height="54">
+        <text id="59:974" name="Compensation" x="45.94140625" y="1031.76171875" width="218.1328125" height="54" />
+        <text id="59:975" name="CHF 9.60" x="585.4765625" y="1031.76171875" width="218.74679565429688" height="54" />
+      </frame>
+      <frame id="59:976" name="Group 86" x="45.94140625" y="1125.76171875" width="758.281982421875" height="54">
+        <text id="59:977" name="Refund to" x="45.94140625" y="1125.76171875" width="151.384765625" height="54" />
+        <text id="59:978" name="SBB Wallet" x="585.4765625" y="1125.76171875" width="218.74679565429688" height="54" />
+      </frame>
+      <vector id="59:979" name="Vector 40" x="43.125" y="635.76171875" width="761.09765625" height="0" />
+      <vector id="59:980" name="Vector 41" x="43.125" y="823.76171875" width="761.09765625" height="0" />
+      <vector id="59:981" name="Vector 44" x="43.125" y="729.76171875" width="761.09765625" height="0" />
+      <vector id="59:982" name="Vector 42" x="43.125" y="917.76171875" width="761.09765625" height="0" />
+      <vector id="59:983" name="Vector 43" x="43.125" y="1011.76171875" width="761.09765625" height="0" />
+      <vector id="59:984" name="Vector 45" x="43.125" y="1105.76171875" width="761.09765625" height="0" />
+      <vector id="59:985" name="Vector 46" x="43.125" y="1199.76171875" width="761.09765625" height="0" />
+    </frame>
+    <frame id="59:986" name="Group 85" x="45.94140625" y="1259.76171875" width="584.787841796875" height="60">
+      <text id="59:987" name="I hereby confirm that all the information given in this claim is true and complete." x="103.94140625" y="1259.76171875" width="526.787841796875" height="60" />
+      <rounded-rectangle id="59:988" name="Rectangle 26" x="45.94140625" y="1259.76171875" width="30" height="30" />
+    </frame>
+  </frame>
+  <frame id="59:989" name="H" x="7670.796875" y="917" width="849" height="1838">
+    <rounded-rectangle id="59:990" name="Rectangle 474" x="0" y="103.2216796875" width="849" height="1734.7783203125" />
+    <text id="59:991" name="SBB Compensation Claim" x="34.31406784057617" y="130.3883514404297" width="397" height="92" />
+    <frame id="59:992" name="Group 41" x="744.001953125" y="137.859375" width="69.751953125" height="67.6884765625" />
+    <frame id="59:997" name="Group 42" x="53.326171875" y="1743.2900390625" width="331.84423828125" height="39.8267936706543">
+      <text id="59:998" name="Powered by" x="53.32568359375" y="1749.5508847236633" width="144" height="27" />
+      <vector id="59:999" name="Vector" x="209.982421875" y="1743.2900390625" width="175.18800354003906" height="39.8267936706543" />
+    </frame>
+    <frame id="59:1000" name="Group 88" x="43.125" y="363.25341796875" width="761.09765625" height="1240.0244140625">
+      <rounded-rectangle id="59:1001" name="Rectangle 476" x="43.125" y="1453.84326171875" width="761.09765625" height="149.4345703125" />
+      <text id="59:1002" name="Go to account" x="80.16796875" y="1496.52099609375" width="247" height="62" />
+      <frame id="59:1003" name="Group 66" x="698.20703125" y="1534.31689453125" width="46.24436837778194" height="46.24436837778194" />
+      <text id="59:1006" name="We have received your claim." x="173" y="787.25341796875" width="503" height="120" />
+      <frame id="59:1007" name="Group 67" x="290.3984375" y="690.25341796875" width="268.201171875" height="57">
+        <rounded-rectangle id="59:1008" name="Rectangle 482" x="290.39843749999636" y="696.18994140625" width="268.201171875" height="45.12712097167969" />
+        <text id="59:1009" name="SUBMITTED SUCCESSFULLY" x="308.578125" y="690.25341796875" width="232" height="57" />
+      </frame>
+      <frame id="59:1010" name="Group 17" x="260.048828125" y="363.25341796875" width="328.9011535644531" height="327">
+        <rounded-rectangle id="59:1011" name="Rectangle 40" x="380.048828125" y="475.75341796875" width="125.25" height="99" />
+        <rounded-rectangle id="59:1012" name="images-removebg-preview 1" x="274.625" y="380.99755859375" width="285.1744079589844" height="285.1744079589844" />
+        <rounded-rectangle id="59:1013" name="Rectangle 39" x="260.048828125" y="363.25341796875" width="328.9011535644531" height="327" />
+      </frame>
+      <text id="59:1014" name="Your case CS017747089 is now pending review. We sent confirmation to your email." x="120.61328125" y="967.25341796875" width="607.771484375" height="96" />
+      <frame id="59:1015" name="Group 87" x="83.31201171875" y="1183.25341796875" width="682.3740234375" height="79.9501953125">
+        <ellipse id="59:1016" name="Ellipse 11" x="125.95654296875" y="1183.25341796875" width="26.610000610351562" height="26.611328125" />
+        <vector id="59:1017" name="Vector 46" x="137.11248397827148" y="1197.16650390625" width="192.19618225097656" height="0" />
+        <vector id="59:1018" name="Vector 47" x="332.00146484375" y="1197.16650390625" width="388.63690185546875" height="0" />
+        <ellipse id="59:1019" name="Ellipse 13" x="320.27490234375" y="1183.25341796875" width="26.610000610351562" height="26.611328125" />
+        <ellipse id="59:1020" name="Ellipse 14" x="514.59326171875" y="1183.25341796875" width="26.610000610351562" height="26.611328125" />
+        <ellipse id="59:1021" name="Ellipse 12" x="708.91162109375" y="1183.25341796875" width="26.610000610351562" height="26.611328125" />
+        <text id="59:1022" name="Submitted" x="83.31201171875" y="1225.20361328125" width="107.60094451904297" height="38" />
+        <text id="59:1023" name="Review" x="286.98974609375" y="1225.20361328125" width="89.14192199707031" height="38" />
+        <text id="59:1024" name="Payment" x="477.82958984375" y="1225.20361328125" width="97.85941314697266" height="38" />
+        <text id="59:1025" name="Closed" x="675.59326171875" y="1225.20361328125" width="90.09278869628906" height="38" />
+      </frame>
+    </frame>
+  </frame>
+  <frame id="59:1026" name="I" x="8682" y="917" width="849" height="1838">
+    <rounded-rectangle id="59:1027" name="Rectangle 474" x="0" y="243.2060546875" width="849" height="1594.7939453125" />
+    <frame id="59:1028" name="Group 42" x="53.326171875" y="1743.2900390625" width="331.84423828125" height="39.8267936706543">
+      <text id="59:1029" name="Powered by" x="53.32568359375" y="1749.5508847236633" width="144" height="27" />
+      <vector id="59:1030" name="Vector" x="209.982421875" y="1743.2900390625" width="175.18800354003906" height="39.8267936706543" />
+    </frame>
+    <text id="59:1031" name="Claim history" x="322" y="78.015625" width="205" height="92" />
+    <vector id="59:1032" name="Vector" x="772.0863647460938" y="105.5771484375" width="58.33549880981445" height="30.4384765625" />
+    <rounded-rectangle id="59:1033" name="Rectangle 488" x="18.578125" y="182.8125" width="811.84375" height="157.435546875" />
+    <text id="59:1034" name="Bianchi Matteo" x="133.78125" y="200.130859375" width="240" height="92" />
+    <text id="59:1035" name="Biancchimatteo21@gmail.com" x="135.3515625" y="236.337890625" width="313" height="92" />
+    <frame id="59:1036" name="Group 89" x="53.37109375" y="229.6015625" width="63.265625" height="63.265625" />
+    <frame id="59:1040" name="Group 92" x="18.578125" y="813.7568359375" width="811.84375" height="253.1923828125">
+      <rounded-rectangle id="59:1041" name="Rectangle 489" x="18.578125" y="813.7568359375" width="811.84375" height="253.1923828125" />
+      <text id="59:1042" name="Basel SBB → Zürich HB" x="53.37109375" y="921.5380859375" width="389" height="36" />
+      <text id="59:1043" name="CHF 28.40" x="548.25390625" y="962.5380859375" width="253" height="36" />
+      <text id="59:1044" name="02.08.2026 • Cancelled • IC 3" x="53.37109375" y="977.5380859375" width="322" height="36" />
+      <frame id="59:1045" name="Group 91" x="53.37109375" y="844.5380859375" width="120.07421875" height="57">
+        <rounded-rectangle id="59:1046" name="Rectangle 482" x="53.37109375" y="852.8349609375" width="120.07421875" height="40.40641784667969" />
+        <text id="59:1047" name="REOSLVED" x="66.908203125" y="844.5380859375" width="86" height="57" />
+      </frame>
+      <text id="59:1048" name="CS014548982" x="648.18359375" y="855.0380859375" width="154" height="36" />
+    </frame>
+    <frame id="59:1049" name="Group 94" x="18.578125" y="1086.94921875" width="811.84375" height="253.1923828125">
+      <rounded-rectangle id="59:1050" name="Rectangle 489" x="18.578125" y="1086.94921875" width="811.84375" height="253.1923828125" />
+      <text id="59:1051" name="Lausanne → Morges" x="53.37109375" y="1194.73046875" width="334" height="36" />
+      <text id="59:1052" name="CHF 7.40" x="577.25390625" y="1235.73046875" width="224" height="36" />
+      <text id="59:1053" name="16.03.2026 • 53 min delay • R8" x="53.37109375" y="1250.73046875" width="337" height="36" />
+      <frame id="59:1054" name="Group 91" x="53.37109375" y="1117.73046875" width="120.07421875" height="57">
+        <rounded-rectangle id="59:1055" name="Rectangle 482" x="53.37109375" y="1126.02734375" width="120.07421875" height="40.40641784667969" />
+        <text id="59:1056" name="REOSLVED" x="66.908203125" y="1117.73046875" width="86" height="57" />
+      </frame>
+      <text id="59:1057" name="CS011548233" x="648.18359375" y="1128.23046875" width="154" height="36" />
+    </frame>
+    <frame id="59:1058" name="Group 95" x="18.578125" y="1360.1416015625" width="811.84375" height="253.1923828125">
+      <rounded-rectangle id="59:1059" name="Rectangle 489" x="18.578125" y="1360.1416015625" width="811.84375" height="253.1923828125" />
+      <text id="59:1060" name="Lausanne → Bern" x="53.37109375" y="1467.9228515625" width="288" height="36" />
+      <text id="59:1061" name="CHF 2.40" x="577.25390625" y="1508.9228515625" width="224" height="36" />
+      <text id="59:1062" name="02.02.2026 • 22 min delay • IR 15" x="53.37109375" y="1523.9228515625" width="364" height="36" />
+      <text id="59:1063" name="CS010511234" x="648.18359375" y="1401.4228515625" width="154" height="36" />
+      <frame id="59:1064" name="Group 91" x="53.37109375" y="1390.9228515625" width="120.07421875" height="57">
+        <rounded-rectangle id="59:1065" name="Rectangle 482" x="53.37109375" y="1399.2197265625" width="120.07421875" height="40.40641784667969" />
+        <text id="59:1066" name="REJECTED" x="70.908203125" y="1390.9228515625" width="85" height="57" />
+      </frame>
+    </frame>
+    <frame id="59:1067" name="Group 93" x="18.578125" y="380.248046875" width="811.84375" height="413.5087890625">
+      <rounded-rectangle id="59:1068" name="Rectangle 478" x="18.578125" y="380.248046875" width="811.84375" height="413.5087890625" />
+      <text id="59:1069" name="Geneva → Bern" x="53.37109375" y="488.029296875" width="253" height="36" />
+      <text id="59:1070" name="13.10.2026 • 97 min delay • IR 90" x="53.37109375" y="544.029296875" width="364" height="36" />
+      <frame id="59:1071" name="Group 90" x="53.37109375" y="411.029296875" width="120.07421875" height="57">
+        <rounded-rectangle id="59:1072" name="Rectangle 482" x="53.37109375" y="419.326171875" width="120.07421875" height="40.40641784667969" />
+        <text id="59:1073" name="Reviewing" x="66.908203125" y="411.029296875" width="93" height="57" />
+      </frame>
+      <text id="59:1074" name="CHF 9.60" x="577.25390625" y="534.029296875" width="224" height="36" />
+      <text id="59:1075" name="CS017747089" x="648.18359375" y="421.529296875" width="154" height="36" />
+      <frame id="59:1076" name="Group 93" x="83.3125" y="648.470703125" width="682.3740234375" height="84.64453125">
+        <frame id="59:1077" name="Group 87" x="83.3125" y="648.470703125" width="682.3740234375" height="84.64453125">
+          <ellipse id="59:1078" name="Ellipse 11" x="121.263671875" y="648.470703125" width="35.99820327758789" height="36" />
+          <vector id="59:1079" name="Vector 46" x="137.11328125" y="667.078125" width="192.19618225097656" height="0" />
+          <vector id="59:1080" name="Vector 47" x="332.001953125" y="667.078125" width="388.63690185546875" height="0" />
+          <ellipse id="59:1081" name="Ellipse 13" x="315.58203125" y="648.470703125" width="35.99820327758789" height="36" />
+          <ellipse id="59:1082" name="Ellipse 14" x="509.900390625" y="648.470703125" width="35.99820327758789" height="36" />
+          <ellipse id="59:1083" name="Ellipse 12" x="704.21875" y="648.470703125" width="35.99820327758789" height="36" />
+          <text id="59:1084" name="Submitted" x="83.3125" y="695.115234375" width="107.60094451904297" height="38" />
+          <text id="59:1085" name="Review" x="286.990234375" y="695.115234375" width="89.14192199707031" height="38" />
+          <text id="59:1086" name="Payment" x="477.830078125" y="695.115234375" width="97.85941314697266" height="38" />
+          <text id="59:1087" name="Closed" x="675.59375" y="695.115234375" width="90.09278869628906" height="38" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="59:1088" name="C2" x="2823" y="2960" width="849" height="1838">
+    <rounded-rectangle id="59:1089" name="Rectangle 480" x="0" y="290.1611328125" width="849" height="1547.8388671875" />
+    <rounded-rectangle id="59:1090" name="Rectangle 474" x="0" y="103.2216796875" width="849" height="186.939453125" />
+    <text id="59:1091" name="Compensation Claim" x="268" y="148.5" width="313" height="62" />
+    <frame id="59:1092" name="Group 49" x="17.244140625" y="238.4541015625" width="814.71875" height="302.5439453125">
+      <rounded-rectangle id="59:1093" name="Rectangle 478" x="17.244140625" y="238.4541015625" width="814.71875" height="302.5439453125" />
+      <text id="59:1094" name="Geneva" x="112.76953125" y="257.9814453125" width="108" height="62" />
+      <text id="59:1095" name="Bern" x="112.76953125" y="362.4306640625" width="68" height="62" />
+      <text id="59:1096" name="Tuesday 13.10.2026 | 11:35 Dep" x="112.76953125" y="464.33203125" width="463" height="62" />
+      <frame id="59:1097" name="Group 45" x="51.541015625" y="275.67578125" width="26.611328125" height="131.060546875" />
+      <vector id="59:1104" name="Vector 34" x="112.76953125" y="344.4501953125" width="719.193359375" height="0.00006287388532655314" />
+      <vector id="59:1105" name="Vector 35" x="112.76953125" y="446.8994140625" width="719.193359375" height="0.00006287388532655314" />
+    </frame>
+    <vector id="59:1106" name="Vector 36" x="17.243375778198242" y="163.349609375" width="17.140625" height="34.28125" />
+    <vector id="59:1107" name="Vector" x="773.6276245117188" y="165.50390625" width="58.33549880981445" height="30.4384765625" />
+    <frame id="59:1108" name="Group 52" x="18" y="560.6134033203125" width="813" height="1265.4248046875">
+      <frame id="59:1109" name="Group 46" x="18" y="560.6134033203125" width="813" height="237.0849609375">
+        <rounded-rectangle id="59:1110" name="Rectangle 479" x="18" y="560.6134033203125" width="813" height="237.0849609375" />
+        <text id="59:1111" name="Direction Martigny" x="200.041015625" y="587.3262939453125" width="253" height="62" />
+        <text id="59:1112" name="2 h 32 min" x="225.1953125" y="710.5460205078125" width="151" height="62" />
+        <text id="59:1113" name="On time" x="540.255859375" y="710.5460205078125" width="124" height="62" />
+        <text id="59:1114" name="Pl. 3" x="51.541015625" y="710.5460205078125" width="62" height="62" />
+        <text id="59:1115" name="RE33" x="92.041015625" y="587.3262939453125" width="88" height="62" />
+        <text id="59:1116" name="11:38" x="51.541015625" y="651.1134033203125" width="81" height="62" />
+        <text id="59:1117" name="14:08" x="717.134765625" y="651.1134033203125" width="81" height="62" />
+        <ellipse id="59:1118" name="Ellipse 13" x="158.306640625" y="669.5997314453125" width="23.513671875" height="23.513671875" />
+        <ellipse id="59:1119" name="Ellipse 15" x="547.880859375" y="669.5997314453125" width="23.513671875" height="23.513671875" />
+        <ellipse id="59:1120" name="Ellipse 14" x="277.181640625" y="669.5997314453125" width="23.513671875" height="23.513671875" />
+        <ellipse id="59:1121" name="Ellipse 16" x="666.755859375" y="669.5997314453125" width="23.513671875" height="23.513671875" />
+        <vector id="59:1122" name="Vector 37" x="170.208984375" y="681.3565673828125" width="99.203125" height="0" />
+        <vector id="59:1123" name="Vector 38" x="569.30859375" y="681.3565673828125" width="109.203125" height="0" />
+        <vector id="59:1124" name="Vector 39" x="300.6953125" y="681.3565673828125" width="239.560546875" height="0" />
+        <vector id="59:1125" name="Vector" x="51.541015625" y="599.3048095703125" width="26.259765625" height="31.021623611450195" />
+      </frame>
+      <frame id="59:1126" name="Group 50" x="18" y="1331.8682861328125" width="813" height="237.0849609375">
+        <rounded-rectangle id="59:1127" name="Rectangle 479" x="18" y="1331.8682861328125" width="813" height="237.0849609375" />
+        <text id="59:1128" name="Direction Martigny" x="200.041015625" y="1358.5811767578125" width="253" height="62" />
+        <text id="59:1129" name="2 h 32 min" x="225.1953125" y="1481.8009033203125" width="151" height="62" />
+        <text id="59:1130" name="On time" x="540.255859375" y="1481.8009033203125" width="124" height="62" />
+        <text id="59:1131" name="Pl. 3" x="51.541015625" y="1481.8009033203125" width="62" height="62" />
+        <text id="59:1132" name="RE33" x="92.041015625" y="1358.5811767578125" width="88" height="62" />
+        <text id="59:1133" name="11:38" x="51.541015625" y="1422.3682861328125" width="81" height="62" />
+        <text id="59:1134" name="14:08" x="717.134765625" y="1422.3682861328125" width="81" height="62" />
+        <ellipse id="59:1135" name="Ellipse 13" x="158.306640625" y="1440.8546142578125" width="23.513671875" height="23.513671875" />
+        <ellipse id="59:1136" name="Ellipse 15" x="547.880859375" y="1440.8546142578125" width="23.513671875" height="23.513671875" />
+        <ellipse id="59:1137" name="Ellipse 14" x="277.181640625" y="1440.8546142578125" width="23.513671875" height="23.513671875" />
+        <ellipse id="59:1138" name="Ellipse 16" x="666.755859375" y="1440.8546142578125" width="23.513671875" height="23.513671875" />
+        <vector id="59:1139" name="Vector 37" x="170.208984375" y="1452.6114501953125" width="99.203125" height="0" />
+        <vector id="59:1140" name="Vector 38" x="569.30859375" y="1452.6114501953125" width="109.203125" height="0" />
+        <vector id="59:1141" name="Vector 39" x="300.6953125" y="1452.6114501953125" width="239.560546875" height="0" />
+        <vector id="59:1142" name="Vector" x="51.541015625" y="1370.5596923828125" width="26.259765625" height="31.021623611450195" />
+      </frame>
+      <frame id="59:1143" name="Group 47" x="18" y="1074.7833251953125" width="813" height="237.0849609375">
+        <rounded-rectangle id="59:1144" name="Rectangle 479" x="18" y="1074.7833251953125" width="813" height="237.0849609375" />
+        <ellipse id="59:1145" name="Ellipse 17" x="666.755859375" y="1183.7696533203125" width="23.513671875" height="23.513671875" />
+        <text id="59:1146" name="Direction Brig" x="196.041015625" y="1101.4962158203125" width="188" height="62" />
+        <text id="59:1147" name="3 h 42 min" x="225.1953125" y="1224.7159423828125" width="151" height="62" />
+        <text id="59:1148" name="97 min delay" x="540.255859375" y="1224.7159423828125" width="196" height="62" />
+        <text id="59:1149" name="Pl. 4" x="51.541015625" y="1224.7159423828125" width="62" height="62" />
+        <text id="59:1150" name="IR 90" x="92.041015625" y="1101.4962158203125" width="84" height="62" />
+        <text id="59:1151" name="12:05" x="51.541015625" y="1165.2833251953125" width="81" height="62" />
+        <text id="59:1152" name="15:47" x="717.134765625" y="1165.2833251953125" width="81" height="62" />
+        <ellipse id="59:1153" name="Ellipse 13" x="158.306640625" y="1183.7696533203125" width="23.513671875" height="23.513671875" />
+        <ellipse id="59:1154" name="Ellipse 15" x="547.880859375" y="1183.7696533203125" width="23.513671875" height="23.513671875" />
+        <ellipse id="59:1155" name="Ellipse 14" x="277.181640625" y="1183.7696533203125" width="23.513671875" height="23.513671875" />
+        <vector id="59:1156" name="Vector 37" x="170.208984375" y="1195.5264892578125" width="99.203125" height="0" />
+        <vector id="59:1157" name="Vector 38" x="569.30859375" y="1195.5264892578125" width="109.203125" height="0" />
+        <vector id="59:1158" name="Vector 39" x="300.6953125" y="1195.5264892578125" width="239.560546875" height="0" />
+        <vector id="59:1159" name="Vector" x="51.541015625" y="1113.4747314453125" width="26.259765625" height="31.021623611450195" />
+      </frame>
+      <frame id="59:1160" name="Group 48" x="18" y="817.6983642578125" width="813" height="237.0849609375">
+        <rounded-rectangle id="59:1161" name="Rectangle 479" x="18" y="817.6983642578125" width="813" height="237.0849609375" />
+        <text id="59:1162" name="Direction Luzern" x="196.041015625" y="844.4112548828125" width="226" height="62" />
+        <text id="59:1163" name="2 h 2 min" x="225.1953125" y="967.6309814453125" width="132" height="62" />
+        <text id="59:1164" name="3 min delay" x="540.255859375" y="967.6309814453125" width="178" height="62" />
+        <text id="59:1165" name="Pl. 5" x="51.541015625" y="967.6309814453125" width="62" height="62" />
+        <text id="59:1166" name="IR 15" x="92.041015625" y="844.4112548828125" width="84" height="62" />
+        <text id="59:1167" name="11:54" x="51.541015625" y="908.1983642578125" width="81" height="62" />
+        <text id="59:1168" name="13:56" x="717.134765625" y="908.1983642578125" width="81" height="62" />
+        <ellipse id="59:1169" name="Ellipse 13" x="158.306640625" y="926.6846923828125" width="23.513671875" height="23.513671875" />
+        <ellipse id="59:1170" name="Ellipse 15" x="547.880859375" y="926.6846923828125" width="23.513671875" height="23.513671875" />
+        <ellipse id="59:1171" name="Ellipse 14" x="277.181640625" y="926.6846923828125" width="23.513671875" height="23.513671875" />
+        <ellipse id="59:1172" name="Ellipse 16" x="666.755859375" y="926.6846923828125" width="23.513671875" height="23.513671875" />
+        <vector id="59:1173" name="Vector 37" x="170.208984375" y="938.4415283203125" width="99.203125" height="0" />
+        <vector id="59:1174" name="Vector 38" x="569.30859375" y="938.4415283203125" width="109.203125" height="0" />
+        <vector id="59:1175" name="Vector 39" x="300.6953125" y="938.4415283203125" width="239.560546875" height="0" />
+        <vector id="59:1176" name="Vector" x="51.541015625" y="856.3897705078125" width="26.259765625" height="31.021623611450195" />
+      </frame>
+      <frame id="59:1177" name="Group 51" x="18" y="1588.9532470703125" width="813" height="237.0849609375">
+        <rounded-rectangle id="59:1178" name="Rectangle 479" x="18" y="1588.9532470703125" width="813" height="237.0849609375" />
+        <text id="59:1179" name="Direction Luzern" x="196.041015625" y="1615.6661376953125" width="226" height="62" />
+        <text id="59:1180" name="2 h 2 min" x="225.1953125" y="1738.8858642578125" width="132" height="62" />
+        <text id="59:1181" name="3 min delay" x="540.255859375" y="1738.8858642578125" width="178" height="62" />
+        <text id="59:1182" name="Pl. 5" x="51.541015625" y="1738.8858642578125" width="62" height="62" />
+        <text id="59:1183" name="IR 15" x="92.041015625" y="1615.6661376953125" width="84" height="62" />
+        <text id="59:1184" name="11:54" x="51.541015625" y="1679.4532470703125" width="81" height="62" />
+        <text id="59:1185" name="13:56" x="717.134765625" y="1679.4532470703125" width="81" height="62" />
+        <ellipse id="59:1186" name="Ellipse 13" x="158.306640625" y="1697.9395751953125" width="23.513671875" height="23.513671875" />
+        <ellipse id="59:1187" name="Ellipse 15" x="547.880859375" y="1697.9395751953125" width="23.513671875" height="23.513671875" />
+        <ellipse id="59:1188" name="Ellipse 14" x="277.181640625" y="1697.9395751953125" width="23.513671875" height="23.513671875" />
+        <ellipse id="59:1189" name="Ellipse 16" x="666.755859375" y="1697.9395751953125" width="23.513671875" height="23.513671875" />
+        <vector id="59:1190" name="Vector 37" x="170.208984375" y="1709.6964111328125" width="99.203125" height="0" />
+        <vector id="59:1191" name="Vector 38" x="569.30859375" y="1709.6964111328125" width="109.203125" height="0" />
+        <vector id="59:1192" name="Vector 39" x="300.6953125" y="1709.6964111328125" width="239.560546875" height="0" />
+        <vector id="59:1193" name="Vector" x="51.541015625" y="1627.6446533203125" width="26.259765625" height="31.021623611450195" />
+      </frame>
+    </frame>
+    <rounded-rectangle id="59:1194" name="Rectangle 37" x="-3.637978807091713e-12" y="1311.8681640625" width="849" height="526.1318359375" />
+    <frame id="59:1195" name="Group 53" x="380.9168701171875" y="1628.1243896484375" width="87.172119140625" height="87.172119140625" />
+  </frame>
+</section>
