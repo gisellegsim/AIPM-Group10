@@ -50,7 +50,7 @@ export const mockRagClient: RagClient = {
     return {
       messageId: crypto.randomUUID(),
       eligible: delay >= 60,
-      compensationAmount: delay >= 120 ? 11.2 : 5.6,
+      compensationAmount: delay >= 120 ? 19.2 : 9.6,
       currency: "CHF",
       summary:
         delay >= 120
@@ -63,7 +63,7 @@ export const mockRagClient: RagClient = {
         scheduledDeparture: "11:51",
         delayMinutes: delay,
         ticketType: /half fare/i.test(request.message) ? "Half Fare Travelcard" : "Single ticket",
-        ticketPrice: 22.4,
+        ticketPrice: 38.4,
       },
       sources: [
         {
