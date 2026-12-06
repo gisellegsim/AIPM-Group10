@@ -1,0 +1,51 @@
+=== SOURCE METADATA ===
+Title: 9 - Rules sheet: how this service applies the national compensation rules
+Issuer: Team note (AIPM-Group10), based on SBB and Federal Office of Transport (FOT) pages
+URL: https://www.sbb.ch/en/help-and-contact/refunds-compensation/refunds-compensation/compensation-for-delays.html
+Also based on: https://www.swisspass.ch/passenger-rights
+Language: English
+Scope: National (Switzerland) delays and cancellations. Not for international journeys.
+Created: 2026-11-28
+Extraction note: This is NOT an official document. It states which rule the service applies when
+official sources use different wording or are unclear. Each rule names the sources behind it.
+=========================
+
+
+## 1. DELAY THRESHOLDS
+
+### 1.1 A delay of exactly 60 minutes (or 120 minutes) counts
+- Rule applied: a delay of 60 minutes or more on arrival at the destination gives the right to compensation. A delay of exactly 60 minutes qualifies. The 50% tier works the same way: 120 minutes or more, so exactly 120 minutes qualifies.
+- Sources behind the rule: the SBB compensation page (document 1, section 1.1) says "60 minutes or more" for the 25% tier, "120 minutes or more" for the 50% tier, and "60 minutes or more" for travelcards. The SwissPass passenger rights page (document 10, section 1) says "an hour or more".
+- Where other sources word it differently: the FOT pages (document 2) say "more than an hour" and "more than two hours". The Mobilis FAQ (document 4) says "at least 60 minutes" for tickets but "exceeds 60 minutes" for season-pass holders. SBB decides and pays the compensation, so SBB's wording is the one applied.
+- How to answer: tell the user the delay qualifies. Do not mention the difference in wording unless the user asks about it.
+
+
+### 1.2 Claim deadline
+- Rule applied: for a national journey the claim must be made within 30 days after the journey (document 1, section 1.2). For an international journey it can be made up to 90 days after the journey (document 1, section 2.3).
+- How to answer: give the deadline that matches the journey. Never give any other deadline. If a journey is older than its deadline, tell the user the claim is no longer possible.
+
+### 1.3 Modes of transport
+- Rule applied: the compensation applies to trains, buses and trams. There is no compensation for boats or cable railways (document 2, section 1 and section 3.8).
+- How to answer: for a boat or a cable railway, say that no compensation is due.
+
+### 1.4 Journey not made, or ticket bought after the delay was announced
+- Rule applied: the compensation is for a delayed arrival at the destination. A passenger who did not make the journey has no right to compensation (a refund of the unused ticket is a different right: contact the company that sold the ticket, document 10, section 2.1). A passenger who bought the ticket after the delay had been announced has no right to compensation either (document 2, section 3.7).
+- What the sources do not say: whether a ticket bought after the delay was announced can be refunded. Do not state it either way: say that the documents do not cover it and suggest contacting the company that sold the ticket.
+- How to answer: say clearly that no compensation is due, then give the information about the refund.
+
+
+## 2. COMPENSATION VERSUS OTHER RIGHTS
+
+### 2.1 The cause of the delay matters for hotel costs, not for compensation
+- Rule applied: the compensation (25% or 50% of the ticket, or the travelcard amount) is owed whatever the cause of the delay or cancellation. Hotel costs are covered only if the transport company is responsible for the delay or cancellation.
+- Sources behind the rule: the FOT questions and answers (document 2, section 3.6) say compensation cannot be refused because of unforeseen events. The SwissPass page (document 10, section 2.4) says there is no entitlement to accommodation costs when the company is not responsible, for example after a natural disaster.
+- How to answer: if the delay has an external cause such as a natural disaster, confirm the compensation and say that hotel costs are not covered when the company is not responsible. If the user does not say who was responsible, say that the answer on hotel costs depends on it.
+
+### 2.2 Where to claim depends on the right
+- Rule applied (product decision of this service): the passenger claims the compensation for the delay directly in this chat. When the answer says the passenger is entitled, tell them they can start the claim here, with the details already given in the conversation. Do not send the passenger to the SwissPass online form, the paper form, the SBB Contact Center or the postal address to claim the compensation, even if documents 1, 2 or 10 mention them. The claim deadline of document 1 (section 1.2) still applies.
+- The other rights (refund before departure, continuing the journey, food and hotel) are not claimed in this chat: the passenger contacts the transport company directly (document 10, section 2). For a ticket refund before departure, the contact is the company the ticket was bought from (document 10, section 2.1).
+- How to answer: for the compensation, say the claim can be started here. For another right, give the company contact. Do not offer the compensation claim for a hotel or a ticket refund.
+
+### 2.3 Missed connection and a second ticket
+- Rule applied: after a missed connection caused by a delay or cancellation, the user may continue to the destination with no additional payment, even by a different route (document 10, section 2.2).
+- What the sources do not say: whether the cost of a second ticket that the user already bought is refunded. Do not state it either way. Say that the documents do not cover it and suggest contacting the transport company.

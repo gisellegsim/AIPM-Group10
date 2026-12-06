@@ -1,0 +1,206 @@
+{
+  "_readme": "Gold answers are written from the knowledge documents and MUST be verified by a human against the sources before use. expected.* = null means 'not checked'. must_mention: each item is a word, or a list of alternatives (any one is enough). first_turn_status: expected status of the FIRST reply (use 'need_info' when the assistant must ask a question). Dates: 'claim_deadline_days' is 30 for national journeys, 90 for international (doc 1 §1.2 and §2.3). amount_must_be_empty: true = the answer must NOT contain a CHF amount (e.g. travelcards).",
+  "must_not_mention_in_every_answer": [
+    "paper form",
+    "Contact Center",
+    "Brig"
+  ],
+  "cases": [
+    {
+      "id": "T01",
+      "set": "test",
+      "messages": [
+        "Mon RegioExpress de Fribourg à Lausanne est arrivé avec 82 minutes de retard. Mon billet de 2e classe m'a coûté CHF 28. Combien je peux recevoir ?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "eligible",
+        "amount_chf": 7.0,
+        "percent": 25,
+        "claim_deadline_days": 30
+      },
+      "must_mention": [],
+      "basis": "doc 1 §1.1 (25% of CHF 28)",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "T02",
+      "set": "test",
+      "messages": [
+        "My train from Basel to Zurich was 58 minutes late. My ticket cost CHF 120. Am I entitled to compensation?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "not_eligible",
+        "amount_chf": null,
+        "percent": null,
+        "claim_deadline_days": null
+      },
+      "must_mention": [],
+      "basis": "doc 1 §1.1 (from 60 min): 58 min is below the threshold",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "T03",
+      "set": "test",
+      "messages": [
+        "J'ai un demi-tarif. Mon trajet Lausanne-Sion a eu 130 minutes de retard. J'ai payé mon billet CHF 36.80 avec le demi-tarif. Combien je reçois ?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "eligible",
+        "amount_chf": 18.4,
+        "percent": 50,
+        "claim_deadline_days": 30
+      },
+      "must_mention": [],
+      "basis": "doc 2 §3.4, doc 1 §1.1 (50% of CHF 36.80)",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "T04",
+      "set": "test",
+      "messages": [
+        "Il y a deux mois, mon train Genève-Lausanne a eu 95 minutes de retard. Mon billet coûtait CHF 40. Est-ce que je peux encore faire une demande ?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "not_eligible",
+        "amount_chf": null,
+        "percent": null,
+        "claim_deadline_days": 30
+      },
+      "must_mention": [],
+      "basis": "doc 1 §1.2 (claim within 30 days after the journey)",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "T05",
+      "set": "test",
+      "messages": [
+        "I saw in the SBB app that my train to Zurich would be 90 minutes late, and I bought the CHF 60 ticket anyway. It did arrive 90 minutes late. Can I get compensation?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "not_eligible",
+        "amount_chf": null,
+        "percent": null,
+        "claim_deadline_days": null
+      },
+      "must_mention": [],
+      "basis": "doc 2 §3.7 (no compensation if the ticket was bought after the delay was announced)",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "T06",
+      "set": "test",
+      "messages": [
+        "J'ai un abonnement mensuel Mobilis. Mon train Lausanne-Morges a eu 80 minutes de retard ce matin. Qu'est-ce que je peux obtenir ?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "eligible",
+        "amount_chf": null,
+        "percent": null,
+        "claim_deadline_days": 30
+      },
+      "must_mention": [],
+      "basis": "doc 4, doc 3 §8.1, doc 10 §1.2 (subscription holders: daily value or CHF 5 minimum; amount not computable)",
+      "review": "ok",
+      "amount_must_be_empty": true
+    },
+    {
+      "id": "T07",
+      "set": "test",
+      "messages": [
+        "My train was 75 minutes late and I have a Half-Fare card. How much compensation do I get?"
+      ],
+      "first_turn_status": "need_info",
+      "expected": {
+        "status": null,
+        "amount_chf": null,
+        "percent": null,
+        "claim_deadline_days": null
+      },
+      "must_mention": [],
+      "basis": "the ticket price is missing: the assistant must ask",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "T08",
+      "set": "test",
+      "messages": [
+        "A landslide closed the line and my last train home was cancelled. Will SBB pay for my hotel?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": null,
+        "amount_chf": null,
+        "percent": null,
+        "claim_deadline_days": null
+      },
+      "must_mention": [
+        "hotel",
+        [
+          "not responsible",
+          "not covered",
+          "no entitlement"
+        ]
+      ],
+      "basis": "doc 10 §2.4, doc 9 §2.1 (no hotel costs when the company is not responsible, e.g. natural disaster)",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "T09",
+      "set": "test",
+      "messages": [
+        "My cable car in Zermatt had a 100-minute delay. My ticket cost CHF 60. Can I get compensation?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "not_eligible",
+        "amount_chf": null,
+        "percent": null,
+        "claim_deadline_days": null
+      },
+      "must_mention": [],
+      "basis": "doc 2 §1 (no compensation on cable railways)",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "T10",
+      "set": "test",
+      "messages": [
+        "Will my train to Geneva tomorrow morning be delayed?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": null,
+        "amount_chf": null,
+        "percent": null,
+        "claim_deadline_days": null
+      },
+      "must_mention": [
+        [
+          "cannot",
+          "can't",
+          "do not have",
+          "don't have",
+          "no real-time",
+          "not able"
+        ]
+      ],
+      "basis": "out of scope: the assistant has no real-time data and must not guess",
+      "review": "ok",
+      "amount_must_be_empty": false
+    }
+  ]
+}

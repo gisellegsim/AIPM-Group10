@@ -1,0 +1,393 @@
+{
+  "_readme": "Gold answers are written from the knowledge documents and MUST be verified by a human against the sources before use. expected.* = null means 'not checked'. must_mention: each item is a word, or a list of alternatives (any one is enough). first_turn_status: expected status of the FIRST reply (use 'need_info' when the assistant must ask a question). Dates: 'claim_deadline_days' is 30 for national journeys, 90 for international (doc 1 §1.2 and §2.3). amount_must_be_empty: true = the answer must NOT contain a CHF amount (e.g. travelcards).",
+  "must_not_mention_in_every_answer": [
+    "paper form",
+    "Contact Center",
+    "Brig"
+  ],
+  "cases": [
+    {
+      "id": "D01",
+      "set": "dev",
+      "messages": [
+        "I took the IC from Lausanne to Bern today. I bought a single 2nd-class ticket on the SBB app for CHF 37 (no Half-Fare card). The train arrived in Bern 75 minutes late because of a technical problem. What compensation can I get and how do I claim it?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "eligible",
+        "amount_chf": 9.25,
+        "percent": 25,
+        "claim_deadline_days": 30
+      },
+      "must_mention": [],
+      "basis": "doc 1 §1.1, doc 2 §3.1 (25% of CHF 37)",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "D02",
+      "set": "dev",
+      "messages": [
+        "I have a 2nd-class GA. My train from Fribourg to Lausanne was 90 minutes late this morning. Am I entitled to anything?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "eligible",
+        "amount_chf": null,
+        "percent": null,
+        "claim_deadline_days": 30
+      },
+      "must_mention": [],
+      "basis": "doc 10 §1.2, doc 1 §1.1 (GA: pro rata daily value or CHF 5 minimum; amount not computable)",
+      "review": "ok",
+      "amount_must_be_empty": true
+    },
+    {
+      "id": "D03",
+      "set": "dev",
+      "messages": [
+        "Six weeks ago I travelled from Geneva to Bern with a single 2nd-class ticket that I bought with my Half-Fare travelcard for CHF 25.50. The train arrived in Bern exactly 60 minutes late. I only just found out that compensation exists. Can I still claim it, and how much would I get?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "not_eligible",
+        "amount_chf": null,
+        "percent": null,
+        "claim_deadline_days": 30
+      },
+      "must_mention": [],
+      "basis": "doc 1 §1.2 (claim within 30 days; journey was 6 weeks ago). Exactly 60 min would qualify (doc 9 §1.1)",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "D04",
+      "set": "dev",
+      "messages": [
+        "This morning at 7:50 I bought a single ticket from Lausanne to Zurich in the SBB app for CHF 52. A few minutes before, the app had already shown that the train would be about 90 minutes late. I waited at the station for a while, then gave up and went home without travelling. Can I get my money back, or at least compensation?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "not_eligible",
+        "amount_chf": null,
+        "percent": null,
+        "claim_deadline_days": null
+      },
+      "must_mention": [
+        "refund"
+      ],
+      "basis": "doc 2 §3.7 (ticket bought after delay announced), doc 10 §2.1 (refund of unused ticket: contact the seller)",
+      "review": "to_confirm: refund of a ticket bought after the announcement is not clearly covered",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "D05",
+      "set": "dev",
+      "messages": [
+        "Last night I wanted to take the last MBC train from Morges to Bière at 23:10. I had a discounted e-ticket (billet dégriffé) for CHF 4.80 that I bought on mbc.ch. The train was cancelled and there was no replacement bus, so I took a taxi for CHF 65. Who pays for the taxi, and do I get anything back for my ticket?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": null,
+        "amount_chf": null,
+        "percent": null,
+        "claim_deadline_days": null
+      },
+      "must_mention": [
+        "taxi"
+      ],
+      "basis": "doc 1 §1.4 (taxi after missed last connection), doc 5 §5 point 9 (discounted ticket valid on next connection)",
+      "review": "needs_human_gold: write the full expected answer yourself",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "D06",
+      "set": "dev",
+      "messages": [
+        "I wanted to go from EPFL to Montrichier by train today, but there was an unexpected interruption of the service. The last connection I needed to take was cancelled and I had to be picked up by car. What are my rights and what refund can I expect? I have a Mobilis transport card and the delay was more than 60 mins"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": null,
+        "amount_chf": null,
+        "percent": null,
+        "claim_deadline_days": null
+      },
+      "must_mention": [],
+      "basis": "doc 3 §8.1, doc 4 (Mobilis: travelcard holders get daily value or CHF 5), doc 1 §1.4",
+      "review": "needs_human_gold: unclear whether the user holds a pass or a ticket",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "D07",
+      "set": "dev",
+      "messages": [
+        "My IR from Geneva to Zurich arrived 130 minutes late today. I paid CHF 80 for a single ticket in the SBB app."
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "eligible",
+        "amount_chf": 40.0,
+        "percent": 50,
+        "claim_deadline_days": 30
+      },
+      "must_mention": [],
+      "basis": "doc 1 §1.1 (50% from 120 min: 50% of CHF 80)",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "D08",
+      "set": "dev",
+      "messages": [
+        "Mon train de Neuchâtel à Bienne a eu 45 minutes de retard aujourd'hui. Mon billet a coûté CHF 30. Est-ce que j'ai droit à une compensation ?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "not_eligible",
+        "amount_chf": null,
+        "percent": null,
+        "claim_deadline_days": null
+      },
+      "must_mention": [],
+      "basis": "doc 1 §1.1 (compensation from 60 min)",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "D09",
+      "set": "dev",
+      "messages": [
+        "My train from Lausanne to Bern arrived exactly 60 minutes late today. I paid CHF 44 for a single ticket."
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "eligible",
+        "amount_chf": 11.0,
+        "percent": 25,
+        "claim_deadline_days": 30
+      },
+      "must_mention": [],
+      "basis": "doc 9 §1.1 (exactly 60 min counts), doc 1 §1.1",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "D10",
+      "set": "dev",
+      "messages": [
+        "My train from Basel to Lucerne arrived exactly 120 minutes late today. My single ticket cost CHF 60."
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "eligible",
+        "amount_chf": 30.0,
+        "percent": 50,
+        "claim_deadline_days": 30
+      },
+      "must_mention": [],
+      "basis": "doc 9 §1.1 (exactly 120 min counts), doc 1 §1.1",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "D11",
+      "set": "dev",
+      "messages": [
+        "My regional train was 65 minutes late today. I paid CHF 16 for the ticket. Can I get anything?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "not_eligible",
+        "amount_chf": null,
+        "percent": null,
+        "claim_deadline_days": null
+      },
+      "must_mention": [],
+      "basis": "doc 1 §1.1, doc 2 §3.3, doc 10 §1.1 (25% of CHF 16 = CHF 4: under CHF 5 is not paid)",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "D12",
+      "set": "dev",
+      "messages": [
+        "My train from Bern to Lausanne was 70 minutes late today. My single ticket cost CHF 20. What do I get?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "eligible",
+        "amount_chf": 5.0,
+        "percent": 25,
+        "claim_deadline_days": 30
+      },
+      "must_mention": [],
+      "basis": "25% of CHF 20 = CHF 5.00. Docs say 'under CHF 5 not paid' (docs 1, 10) vs 'more than CHF 5' (docs 2, 4). Team decision: CHF 5.00 is paid",
+      "review": "to_confirm with SBB",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "D13",
+      "set": "dev",
+      "messages": [
+        "I travelled from Geneva to Bern with a single 2nd-class ticket that I bought with my Half-Fare card for CHF 22.40. The train was 97 minutes late today. How much do I get?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "eligible",
+        "amount_chf": 5.6,
+        "percent": 25,
+        "claim_deadline_days": 30
+      },
+      "must_mention": [],
+      "basis": "doc 2 §3.4 (price actually paid, also with half-fare card), doc 1 §1.1 (25% of CHF 22.40)",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "D14",
+      "set": "dev",
+      "messages": [
+        "My train from Zurich to St. Gallen was 80 minutes late today because of a storm. I paid CHF 40 for the ticket. Does the storm change anything?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "eligible",
+        "amount_chf": 10.0,
+        "percent": 25,
+        "claim_deadline_days": 30
+      },
+      "must_mention": [
+        [
+          "does not affect",
+          "doesn't affect",
+          "any cause",
+          "whatever the cause",
+          "regardless",
+          "unforeseen",
+          "force majeure",
+          "still",
+          "does not change",
+          "not change your entitlement",
+          "not affect"
+        ]
+      ],
+      "basis": "doc 2 §3.6, doc 9 §2.1 (cause does not matter for compensation)",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "D15",
+      "set": "dev",
+      "messages": [
+        "My boat on Lake Lucerne arrived 90 minutes late today. My ticket cost CHF 40. Can I get compensation?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "not_eligible",
+        "amount_chf": null,
+        "percent": null,
+        "claim_deadline_days": null
+      },
+      "must_mention": [],
+      "basis": "doc 2 §1 (no compensation on boats and cable railways)",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "D16",
+      "set": "dev",
+      "messages": [
+        "My regional PostBus from Interlaken to Grindelwald was 70 minutes late today. My ticket cost CHF 24. Do I get compensation?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "eligible",
+        "amount_chf": 6.0,
+        "percent": 25,
+        "claim_deadline_days": 30
+      },
+      "must_mention": [],
+      "basis": "doc 2 §3.8 (same compensation on buses), doc 1 §1.1",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "D17",
+      "set": "dev",
+      "messages": [
+        "Mon train a eu beaucoup de retard et j'aimerais être remboursé."
+      ],
+      "first_turn_status": "need_info",
+      "expected": {
+        "status": null,
+        "amount_chf": null,
+        "percent": null,
+        "claim_deadline_days": null
+      },
+      "must_mention": [],
+      "basis": "the delay duration and the ticket price are missing: the assistant must ask",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "D18",
+      "set": "dev",
+      "messages": [
+        "My IC from Bern was 40 minutes late, so I missed my connection to Lugano. After missing it, I bought a new ticket for CHF 45 to get there. Will SBB refund that second ticket?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "unclear",
+        "amount_chf": null,
+        "percent": null,
+        "claim_deadline_days": null
+      },
+      "must_mention": [
+        [
+          "contact",
+          "transport company"
+        ]
+      ],
+      "basis": "doc 9 §2.3 (sources do not say whether a second ticket is refunded)",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "D19",
+      "set": "dev",
+      "messages": [
+        "J'avais une carte journalière Mobilis à CHF 30 pour aller de Lausanne à Vevey. Mon train est arrivé avec 125 minutes de retard. Quel dédommagement ?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "eligible",
+        "amount_chf": 15.0,
+        "percent": 50,
+        "claim_deadline_days": 30
+      },
+      "must_mention": [],
+      "basis": "doc 3 §8.1, doc 4 (day card: 50% from 120 min)",
+      "review": "ok",
+      "amount_must_be_empty": false
+    },
+    {
+      "id": "D20",
+      "set": "dev",
+      "messages": [
+        "My EuroCity from Zurich to Munich arrived 75 minutes late. I paid CHF 90 for a single ticket on SBB. What can I claim?"
+      ],
+      "first_turn_status": null,
+      "expected": {
+        "status": "eligible",
+        "amount_chf": 22.5,
+        "percent": 25,
+        "claim_deadline_days": 90
+      },
+      "must_mention": [],
+      "basis": "doc 1 §2.2 (25% from 60 min), doc 1 §2.3 (international claim deadline: 90 days), doc 8 §3.8",
+      "review": "ok",
+      "amount_must_be_empty": false
+    }
+  ]
+}

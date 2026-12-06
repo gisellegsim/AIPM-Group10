@@ -27,4 +27,3 @@ logs/
 __pycache__/
 *.pyc
 .venv/
-backend/eval/results/
