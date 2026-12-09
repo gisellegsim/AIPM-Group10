@@ -1,11 +1,11 @@
 export interface TripDetails {
-  origin: string;
-  destination: string;
-  travelDate: string;
-  scheduledDeparture: string;
-  delayMinutes: number;
-  ticketType: string;
-  ticketPrice: number;
+  origin: string | null;
+  destination: string | null;
+  travelDate: string | null; // ISO date, e.g. "2026-10-13"
+  scheduledDeparture: string | null;
+  delayMinutes: number | null;
+  ticketType: string | null;
+  ticketPrice: number | null;
 }
 
 export interface RagSource {
@@ -17,14 +17,31 @@ export interface RagSource {
   excerpt: string;
 }
 
+/**
+ * What the screen has to show:
+ * - eligible: the documents give a right to compensation
+ * - not_eligible: they say nothing is due (delay too short, deadline passed, under CHF 5, ...)
+ * - special: the rules do not settle it (hotel, taxi, meals, a refund...): one label, sent to the online form
+ * - question: the assistant needs more facts from the passenger
+ */
+export type AnswerStatus = "eligible" | "not_eligible" | "special" | "question";
+
 export interface ChatAnswer {
   messageId: string;
+  conversationId: string;
+  status: AnswerStatus;
+  language?: string | null; // "English", "French", "German", "Italian": the language of the answer
   eligible: boolean;
-  compensationAmount: number;
+  compensationAmount: number | null; // null when there is no amount to show (e.g. a travelcard)
   currency: "CHF";
   summary: string;
+  reason: string | null;
+  percent: number | null;
+  deadline: string | null; // ISO date
+  formUrl: string | null;
   extractedTrip: TripDetails;
   sources: RagSource[];
+  elapsedSeconds: number;
 }
 
 export interface RagRequest {
@@ -37,11 +54,30 @@ export interface RagClient {
   ask(request: RagRequest): Promise<ChatAnswer>;
 }
 
-/**
- * Swap this object for an HTTP-backed RagClient when the retrieval service is ready.
- * The UI only consumes the typed answer contract above, so prompt and model changes
- * remain isolated from presentation and claim state.
- */
+const API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:8000";
+
+/** The real assistant: the Python backend (backend/api.py). */
+export const httpRagClient: RagClient = {
+  async ask(request) {
+    let response: Response;
+    try {
+      response = await fetch(`${API_URL}/api/chat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(request),
+      });
+    } catch {
+      throw new Error(`The assistant is not reachable (${API_URL}). Is the backend running?`);
+    }
+    if (!response.ok) {
+      const body = await response.json().catch(() => null);
+      throw new Error(body?.detail ?? `The assistant answered with an error (${response.status}).`);
+    }
+    return (await response.json()) as ChatAnswer;
+  },
+};
+
+/** Offline stand-in with fixed answers, used when VITE_RAG_MODE=mock (no backend needed). */
 export const mockRagClient: RagClient = {
   async ask(request) {
     await new Promise((resolve) => window.setTimeout(resolve, 650));
@@ -49,6 +85,8 @@ export const mockRagClient: RagClient = {
 
     return {
       messageId: crypto.randomUUID(),
+      conversationId: request.conversationId ?? crypto.randomUUID(),
+      status: delay >= 60 ? "eligible" : "not_eligible",
       eligible: delay >= 60,
       compensationAmount: delay >= 120 ? 19.2 : 9.6,
       currency: "CHF",
@@ -56,9 +94,13 @@ export const mockRagClient: RagClient = {
         delay >= 120
           ? `Your ${delay}-minute delay qualifies for 50% of your ticket price under Swiss passenger rights.`
           : `Your ${delay}-minute delay falls within the 25% compensation bracket. You can submit your claim within 30 days.`,
+      reason: null,
+      percent: delay >= 120 ? 50 : 25,
+      deadline: "2026-11-12",
+      formUrl: null,
       extractedTrip: {
-        origin: /geneva/i.test(request.message) ? "Geneva" : "Geneva",
-        destination: /bern/i.test(request.message) ? "Bern" : "Bern",
+        origin: "Geneva",
+        destination: "Bern",
         travelDate: "2026-10-13",
         scheduledDeparture: "11:51",
         delayMinutes: delay,
@@ -76,6 +118,11 @@ export const mockRagClient: RagClient = {
             "For a delay of 60 minutes or more, you will receive 25% of the ticket price in compensation.",
         },
       ],
+      elapsedSeconds: 0.7,
     };
   },
 };
+
+/** The client the app uses: the backend by default, the mock with VITE_RAG_MODE=mock. */
+export const ragClient: RagClient =
+  import.meta.env.VITE_RAG_MODE === "mock" ? mockRagClient : httpRagClient;

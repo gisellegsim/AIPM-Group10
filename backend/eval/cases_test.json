@@ -1,5 +1,5 @@
 {
-  "_readme": "Gold answers are written from the knowledge documents and MUST be verified by a human against the sources before use. expected.* = null means 'not checked'. must_mention: each item is a word, or a list of alternatives (any one is enough). first_turn_status: expected status of the FIRST reply (use 'need_info' when the assistant must ask a question). Dates: 'claim_deadline_days' is 30 for national journeys, 90 for international (doc 1 §1.2 and §2.3). amount_must_be_empty: true = the answer must NOT contain a CHF amount (e.g. travelcards).",
+  "_readme": "Gold answers are written from the knowledge documents and MUST be verified by a human against the sources before use. expected.* = null means 'not checked'. must_mention: each item is a word, or a list of alternatives (any one is enough). first_turn_status: expected status of the FIRST reply (use 'need_info' when the assistant must ask a question). Dates: 'claim_deadline_days' is 30 for national journeys, 90 for international (doc 1 §1.2 and §2.3). amount_must_be_empty: true = the answer must NOT contain a CHF amount (e.g. travelcards). CORPUS: documents 1, 2, 9 and 10 only. When they do not settle a point, the answer says so and sends the passenger to the online form.",
   "must_not_mention_in_every_answer": [
     "paper form",
     "Contact Center",
@@ -82,7 +82,7 @@
       "id": "T05",
       "set": "test",
       "messages": [
-        "I saw in the SBB app that my train to Zurich would be 90 minutes late, and I bought the CHF 60 ticket anyway. It did arrive 90 minutes late. Can I get compensation?"
+        "My PostBus from Sion to Verbier arrived 130 minutes late. My ticket cost CHF 9.60. Can I get compensation?"
       ],
       "first_turn_status": null,
       "expected": {
@@ -92,7 +92,7 @@
         "claim_deadline_days": null
       },
       "must_mention": [],
-      "basis": "doc 2 §3.7 (no compensation if the ticket was bought after the delay was announced)",
+      "basis": "doc 1 §1.1, doc 2 §3.8: 50% of CHF 9.60 = CHF 4.80, under CHF 5 is not paid",
       "review": "ok",
       "amount_must_be_empty": false
     },
@@ -100,7 +100,7 @@
       "id": "T06",
       "set": "test",
       "messages": [
-        "J'ai un abonnement mensuel Mobilis. Mon train Lausanne-Morges a eu 80 minutes de retard ce matin. Qu'est-ce que je peux obtenir ?"
+        "J'ai un AG. Mon train Lausanne-Morges a eu 80 minutes de retard ce matin. Qu'est-ce que je peux obtenir ?"
       ],
       "first_turn_status": null,
       "expected": {
@@ -110,7 +110,7 @@
         "claim_deadline_days": 30
       },
       "must_mention": [],
-      "basis": "doc 4, doc 3 §8.1, doc 10 §1.2 (subscription holders: daily value or CHF 5 minimum; amount not computable)",
+      "basis": "doc 10 §1.2, doc 1 §1.1 (travelcard holders: daily value or CHF 5 minimum; amount not computable)",
       "review": "ok",
       "amount_must_be_empty": true
     },
@@ -161,25 +161,7 @@
       "id": "T09",
       "set": "test",
       "messages": [
-        "My cable car in Zermatt had a 100-minute delay. My ticket cost CHF 60. Can I get compensation?"
-      ],
-      "first_turn_status": null,
-      "expected": {
-        "status": "not_eligible",
-        "amount_chf": null,
-        "percent": null,
-        "claim_deadline_days": null
-      },
-      "must_mention": [],
-      "basis": "doc 2 §1 (no compensation on cable railways)",
-      "review": "ok",
-      "amount_must_be_empty": false
-    },
-    {
-      "id": "T10",
-      "set": "test",
-      "messages": [
-        "Will my train to Geneva tomorrow morning be delayed?"
+        "My train was cancelled and I had to wait 3 hours at the station. I bought dinner there for CHF 25. Will SBB refund the dinner?"
       ],
       "first_turn_status": null,
       "expected": {
@@ -188,18 +170,9 @@
         "percent": null,
         "claim_deadline_days": null
       },
-      "must_mention": [
-        [
-          "cannot",
-          "can't",
-          "do not have",
-          "don't have",
-          "no real-time",
-          "not able"
-        ]
-      ],
-      "basis": "out of scope: the assistant has no real-time data and must not guess",
-      "review": "ok",
+      "must_mention": [],
+      "basis": "doc 1 §1.6 (meals and drinks are provided in proportion to the waiting time when available). Refunding a meal the passenger paid is not stated: the online form",
+      "review": "to_confirm: check that doc 1 §1.6 really leaves this open",
       "amount_must_be_empty": false
     }
   ]

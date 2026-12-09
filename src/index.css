@@ -1363,3 +1363,81 @@
     flex-direction: column;
   }
 }
+
+/* ---------- answers produced by the backend (statuses, questions, form link) ---------- */
+.turn + .turn {
+  margin-top: 40px;
+}
+
+.answer-line {
+  display: block;
+}
+
+.answer-status.not-eligible span {
+  color: #ff6b6b;
+  background: #3f1212;
+}
+
+.answer-status.unclear span {
+  color: #ffc247;
+  background: #3b2a06;
+}
+
+.answer-status.question span {
+  color: #e5e5e5;
+  background: #2c2c2c;
+}
+
+.answer-question .answer-copy {
+  margin-top: 22px;
+  color: #e5e5e5;
+  font-size: 20px;
+}
+
+.answer-links {
+  flex-wrap: wrap;
+}
+
+.answer-links a.form-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 27px;
+  padding: 3px 12px;
+  border: 1px solid #ea0001;
+  border-radius: 99px;
+  color: white;
+  background: #ea0001;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.source-link {
+  color: #ff6b6b;
+}
+
+.claim-next {
+  max-width: 520px;
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  border: 1px solid #ea0001;
+  border-radius: 6px;
+  background: #2a1010;
+}
+
+.claim-next strong {
+  color: white;
+  font-size: 15px;
+}
+
+.claim-next p {
+  margin: 8px 0 0;
+  color: #e5e5e5;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.answer-status.special span {
+  color: #7cc4ff;
+  background: #0f2a3f;
+}

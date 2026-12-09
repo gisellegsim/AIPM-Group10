@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { mockRagClient, type ChatAnswer } from "./lib/rag";
+import { ragClient, type ChatAnswer, type RagSource, type TripDetails } from "./lib/rag";
+import { labelsFor } from "./lib/labels";
 
 type Screen =
   | "home"
@@ -17,6 +18,75 @@ type RefundMethod = "wallet" | "bank";
 const exampleQuery =
   "My train from Geneva to Bern was delayed by 98 minutes today. I travelled with a half fare ticket, am I eligible for compensation?";
 const steps = ["Journey", "Ticket", "Payment", "Done"];
+
+type Turn = { query: string; answer: ChatAnswer | null; error?: string };
+
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function parseIsoDate(value: string | null | undefined) {
+  const match = value?.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return match ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : null;
+}
+
+/** "13.10.2026" */
+function dottedDate(value: string | null | undefined) {
+  const date = parseIsoDate(value);
+  if (!date) return "Not specified";
+  return `${String(date.getDate()).padStart(2, "0")}.${String(date.getMonth() + 1).padStart(2, "0")}.${date.getFullYear()}`;
+}
+
+/** "Tuesday 13.10.2026" */
+function longDate(value: string | null | undefined) {
+  const date = parseIsoDate(value);
+  return date ? `${WEEKDAYS[date.getDay()]} ${dottedDate(value)}` : "Date not specified";
+}
+
+/** "29 Dec" */
+function shortDate(value: string | null | undefined, locale?: string) {
+  const date = parseIsoDate(value);
+  if (!date) return "—";
+  return locale ? date.toLocaleDateString(locale, { day: "numeric", month: "short" }) : `${date.getDate()} ${MONTHS[date.getMonth()]}`;
+}
+
+function newCaseId() {
+  return `CS${String(Math.floor(Math.random() * 1e9)).padStart(9, "0")}`;
+}
+
+const noTrip: TripDetails = {
+  origin: null,
+  destination: null,
+  travelDate: null,
+  scheduledDeparture: null,
+  delayMinutes: null,
+  ticketType: null,
+  ticketPrice: null,
+};
+
+/** The model writes plain paragraphs with **bold**: show them without any HTML injection. */
+function RichText({ text }: { text: string }) {
+  return (
+    <>
+      {text
+        .split(/\n\s*\n/)
+        .filter((block) => block.trim())
+        .map((block, index) => (
+          <p className="answer-copy" key={index}>
+            {block
+              .split("\n")
+              .map((line) => line.replace(/^\s*[-*]\s+/, "• "))
+              .map((line, lineIndex) => (
+                <span className="answer-line" key={lineIndex}>
+                  {line.split(/\*\*([^*]+)\*\*/g).map((part, partIndex) =>
+                    partIndex % 2 ? <strong key={partIndex}>{part}</strong> : part.replace(/\*/g, ""),
+                  )}
+                </span>
+              ))}
+          </p>
+        ))}
+    </>
+  );
+}
 
 function CloseButton({ onClick }: { onClick: () => void }) {
   return (
@@ -57,6 +127,99 @@ function PrimaryButton({
       <span>{children}</span>
       {!centered && <img src="/assets/11460.svg" alt="" />}
     </button>
+  );
+}
+
+function AnswerView({
+  answer,
+  canClaim,
+  onSources,
+  onEnd,
+}: {
+  answer: ChatAnswer;
+  canClaim: boolean;
+  onSources: (sources: RagSource[]) => void;
+  onEnd: () => void;
+}) {
+  const L = labelsFor(answer.language);
+  const trip = answer.extractedTrip;
+  const metrics: [string, string][] = [];
+  if (trip.delayMinutes !== null && answer.status !== "special") metrics.push([L.delay, `${Math.round(trip.delayMinutes)} ${L.minutes}`]);
+  if (answer.status === "eligible") {
+    if (answer.percent !== null) metrics.push([L.rate, `${answer.percent}%`]);
+    if (answer.deadline) metrics.push([L.submitByLabel, shortDate(answer.deadline, L.locale)]);
+  }
+  const statusLabel = {
+    eligible: L.eligible,
+    not_eligible: L.notEligible,
+    special: L.special,
+    question: L.question,
+  }[answer.status];
+
+  let title: React.ReactNode = null;
+  if (answer.status === "eligible") {
+    title =
+      answer.compensationAmount !== null ? (
+        <>
+          {L.eligibleFor} <strong>CHF {answer.compensationAmount.toFixed(2)}</strong>
+        </>
+      ) : (
+        <>
+          {L.eligibleGeneric[0]}
+          <strong>{L.eligibleGeneric[1]}</strong>
+          {L.eligibleGeneric[2]}
+        </>
+      );
+  } else if (answer.status === "not_eligible") {
+    title = <>{L.titles[answer.reason ?? ""] ?? L.noCompensation}</>;
+  } else if (answer.status === "special") {
+    title = <>{L.specialTitle}</>;
+  }
+
+  return (
+    <div className="generated-answer">
+      <p className="thinking">{L.thought(Math.max(1, Math.round(answer.elapsedSeconds)))}</p>
+      <div className={`answer-status ${answer.status.replace("_", "-")}`}>
+        <span>{statusLabel}</span>
+        {answer.status === "eligible" && <small>{L.calculated}</small>}
+      </div>
+      {title && <h1>{title}</h1>}
+      <div className={answer.status === "question" ? "answer-question" : undefined}>
+        <RichText text={answer.summary} />
+      </div>
+      {answer.status === "eligible" && canClaim && (
+        <div className="claim-next">
+          <strong>{L.nextStep}</strong>
+          <p>
+            {L.nextStepBefore}
+            <b>Claim</b>
+            {L.nextStepAfter}
+            {answer.deadline && L.submitBy(shortDate(answer.deadline, L.locale))}
+          </p>
+        </div>
+      )}
+      {metrics.length > 0 && (
+        <dl className="answer-metrics">
+          {metrics.map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <div className="answer-links">
+        {answer.formUrl && (
+          <a className="form-link" href={answer.formUrl} target="_blank" rel="noreferrer">
+            {L.openForm}
+          </a>
+        )}
+        {answer.sources.length > 0 && (
+          <button onClick={() => onSources(answer.sources)}>{L.sources}</button>
+        )}
+        <button onClick={onEnd}>{L.endChat}</button>
+      </div>
+    </div>
   );
 }
 
@@ -194,7 +357,7 @@ function StatusTrack() {
   );
 }
 
-function SourceModal({ onClose }: { onClose: () => void }) {
+function SourceModal({ sources, onClose }: { sources: RagSource[]; onClose: () => void }) {
   return (
     <div className="source-overlay" onMouseDown={onClose}>
       <section
@@ -205,24 +368,25 @@ function SourceModal({ onClose }: { onClose: () => void }) {
       >
         <div className="source-sheet-head">
           <div>
-            <small>SBB PASSENGER RIGHTS</small>
-            <h2>Delays and cancellations in Switzerland</h2>
+            <small>SOURCES USED FOR THIS ANSWER</small>
+            <h2>{sources.length === 1 ? sources[0].document : "Passenger rights"}</h2>
           </div>
           <CloseButton onClick={onClose} />
         </div>
-        <article>
-          <h3>How much compensation can I receive?</h3>
-          <strong>Single tickets.</strong>
-          <p className="source-highlight">
-            For a delay of 60 minutes or more, you will receive 25% of the ticket price in
-            compensation.
-          </p>
-          <p>
-            For a delay of 120 minutes or more, you will receive 50% of the ticket price in
-            compensation.
-          </p>
-          <p>Compensation amounts of under CHF 5 are not paid out.</p>
-        </article>
+        {sources.map((source) => (
+          <article key={source.id}>
+            <h3>{source.section || source.title}</h3>
+            {source.document !== (source.section || source.title) && <strong>{source.document}</strong>}
+            {source.excerpt && <p className="source-highlight">{source.excerpt}</p>}
+            {source.url && (
+              <p>
+                <a className="source-link" href={source.url} target="_blank" rel="noreferrer">
+                  Open the source page
+                </a>
+              </p>
+            )}
+          </article>
+        ))}
       </section>
     </div>
   );
@@ -266,28 +430,36 @@ function HistoryCard({
 export default function App() {
   const [screen, setScreen] = useState<Screen>("home");
   const [query, setQuery] = useState("");
-  const [answer, setAnswer] = useState<ChatAnswer | null>(null);
+  const [turns, setTurns] = useState<Turn[]>([]);
   const [loading, setLoading] = useState(false);
-  const [sourceOpen, setSourceOpen] = useState(false);
+  const conversationId = useRef<string>(crypto.randomUUID());
+  // the claim the passenger submitted, kept for the claim history after the chat is closed
+  const [submitted, setSubmitted] = useState({
+    caseId: "CS017747089",
+    route: "Geneva → Bern",
+    detail: "13.10.2026 • 97 min delay • IR 90",
+    amount: "CHF 9.60",
+  });
+  const [openSources, setOpenSources] = useState<RagSource[] | null>(null);
   const [method, setMethod] = useState<RefundMethod>("wallet");
   const [iban, setIban] = useState("");
   const [accountHolder, setAccountHolder] = useState("");
   const [consent, setConsent] = useState(false);
   const [journeyPicker, setJourneyPicker] = useState(false);
-  const conversationRef = useRef<HTMLElement>(null);
+  const lastTurnRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!loading) return;
+    if (turns.length === 0) return;
 
     const frame = window.requestAnimationFrame(() => {
-      conversationRef.current?.scrollIntoView({
+      lastTurnRef.current?.scrollIntoView({
         behavior: "smooth",
         block: "start",
       });
     });
 
     return () => window.cancelAnimationFrame(frame);
-  }, [loading]);
+  }, [turns.length, loading]);
 
   function navigate(next: Screen) {
     const page = document as Document & {
@@ -309,24 +481,45 @@ export default function App() {
     navigate("home");
     setJourneyPicker(false);
     setLoading(false);
-    setAnswer(null);
+    setTurns([]);
     setQuery("");
+    conversationId.current = crypto.randomUUID(); // a new chat starts a new conversation
   };
 
   async function sendMessage(message = query) {
-    if (!message.trim()) return;
-    setQuery(message);
-    setAnswer(null);
+    const text = message.trim();
+    if (!text || loading) return;
+    setQuery("");
     setLoading(true);
-    const response = await mockRagClient.ask({
-      message,
-      customerId: "demo-customer-01",
-    });
-    setAnswer(response);
+    setTurns((previous) => [...previous, { query: text, answer: null }]);
+    let finished: Turn;
+    try {
+      const response = await ragClient.ask({
+        message: text,
+        customerId: "demo-customer-01",
+        conversationId: conversationId.current,
+      });
+      conversationId.current = response.conversationId ?? conversationId.current;
+      finished = { query: text, answer: response };
+    } catch (error) {
+      finished = {
+        query: text,
+        answer: null,
+        error: error instanceof Error ? error.message : "Something went wrong.",
+      };
+    }
+    setTurns((previous) => [...previous.slice(0, -1), finished]);
     setLoading(false);
   }
 
-  const compensation = answer?.compensationAmount ?? 9.6;
+  // The claim steps use the last answer that gave a right to compensation.
+  const claimAnswer = [...turns].reverse().find((turn) => turn.answer?.status === "eligible")?.answer ?? null;
+  const trip = claimAnswer?.extractedTrip ?? noTrip;
+  const compensation = claimAnswer?.compensationAmount ?? null;
+  const compensationLabel = compensation !== null ? `CHF ${compensation.toFixed(2)}` : "your compensation";
+  const routeLabel = `${trip.origin ?? "Departure"} → ${trip.destination ?? "Destination"}`;
+  const delayLabel = trip.delayMinutes !== null ? `${Math.round(trip.delayMinutes)} min delay` : "Delay not specified";
+  const lastAnswer = turns[turns.length - 1]?.answer ?? null;
 
   if (screen === "history") {
     return (
@@ -349,10 +542,10 @@ export default function App() {
           <HistoryCard
             featured
             status="Reviewing"
-            caseId="CS017747089"
-            route="Geneva → Bern"
-            detail="13.10.2026 • 97 min delay • IR 90"
-            amount="CHF 9.60"
+            caseId={submitted.caseId}
+            route={submitted.route}
+            detail={submitted.detail}
+            amount={submitted.amount}
           />
           <HistoryCard
             status="Resolved"
@@ -402,12 +595,12 @@ export default function App() {
           </span>
           <span className="route-copy">
             <span>
-              Geneva <b>12:05</b>
+              {trip.origin ?? "Departure"} {trip.scheduledDeparture && <b>{trip.scheduledDeparture}</b>}
             </span>
-            <span>
-              Bern <b>15:47</b>
-            </span>
-            <small>Tuesday 13.10.2026 | 97 min delay</small>
+            <span>{trip.destination ?? "Destination"}</span>
+            <small>
+              {longDate(trip.travelDate)} | {delayLabel}
+            </small>
           </span>
         </button>
         <label className="field-label">Passenger</label>
@@ -421,14 +614,14 @@ export default function App() {
               <b>↔</b>
             </div>
             <div className="picker-route">
-              <strong>Geneva</strong>
-              <strong>Bern</strong>
-              <span>Tuesday 13.10.2026 | 11:35 Dep</span>
+              <strong>{trip.origin ?? "Departure"}</strong>
+              <strong>{trip.destination ?? "Destination"}</strong>
+              <span>{longDate(trip.travelDate)}</span>
             </div>
             {[
               ["RE33", "Direction Martigny", "11:38", "14:08", "On time"],
               ["IR 15", "Direction Luzern", "11:54", "13:56", "3 min delay"],
-              ["IR 90", "Direction Brig", "12:05", "15:47", "97 min delay"],
+              ["IR 90", "Direction Brig", trip.scheduledDeparture ?? "12:05", "15:47", delayLabel],
               ["RE33", "Direction Martigny", "11:38", "14:08", "On time"],
             ].map((item, index) => (
               <button
@@ -490,7 +683,8 @@ export default function App() {
         onClose={goHome}
       >
         <StepHeading step={3}>
-          Choose how to receive your <strong>CHF {compensation.toFixed(2)}</strong>
+          Choose how to receive {compensation !== null ? "your " : ""}
+          <strong>{compensationLabel}</strong>
         </StepHeading>
         <div className="refund-options">
           <button
@@ -539,18 +733,26 @@ export default function App() {
 
   if (screen === "review") {
     const values = [
-      ["Journey", "Geneva → Bern"],
-      ["Passanger", "Bianchi Matteo"],
-      ["Travel Date", "13.10.2026"],
-      ["Delay", "97 minutes"],
-      ["Compensation", `CHF ${compensation.toFixed(2)}`],
+      ["Journey", routeLabel],
+      ["Passenger", "Bianchi Matteo"],
+      ["Travel Date", dottedDate(trip.travelDate)],
+      ["Delay", trip.delayMinutes !== null ? `${Math.round(trip.delayMinutes)} minutes` : "Not specified"],
+      ["Compensation", compensation !== null ? `CHF ${compensation.toFixed(2)}` : "Calculated by SBB"],
       ["Refund to", method === "wallet" ? "SBB Wallet" : "Bank Account"],
     ];
     return (
       <ClaimShell
         key={screen}
         active={3}
-        action={() => navigate("success")}
+        action={() => {
+          setSubmitted({
+            caseId: newCaseId(),
+            route: routeLabel,
+            detail: `${dottedDate(trip.travelDate)} • ${delayLabel}`,
+            amount: compensation !== null ? `CHF ${compensation.toFixed(2)}` : "Pending",
+          });
+          navigate("success");
+        }}
         actionLabel="Submit Claim"
         centeredAction
         disabled={!consent}
@@ -595,7 +797,7 @@ export default function App() {
             your claim.
           </h1>
           <p>
-            Your case <u>CS017747089</u> is now pending review.
+            Your case <u>{submitted.caseId}</u> is now pending review.
             <br />
             We sent confirmation to your email.
           </p>
@@ -657,58 +859,47 @@ export default function App() {
         </main>
       )}
 
-      {screen !== "home" && (loading || answer) && (
-        <main className="answer-content inline-answer" ref={conversationRef} aria-live="polite">
-          <div className="query-bubble">{query}</div>
-          {loading ? (
-            <div className="generation-status" role="status">
-              <span className="generation-dots" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
-              <p>Checking verified sources...</p>
+      {screen !== "home" && turns.length > 0 && (
+        <main className="answer-content inline-answer" aria-live="polite">
+          {turns.map((turn, index) => (
+            <div
+              className="turn"
+              key={index}
+              ref={index === turns.length - 1 ? lastTurnRef : undefined}
+            >
+              <div className="query-bubble">{turn.query}</div>
+              {turn.error ? (
+                <div className="generated-answer">
+                  <div className="answer-status not-eligible">
+                    <span>Something went wrong</span>
+                  </div>
+                  <p className="answer-copy">{turn.error}</p>
+                </div>
+              ) : turn.answer ? (
+                <AnswerView
+                  answer={turn.answer}
+                  canClaim={index === turns.length - 1}
+                  onSources={setOpenSources}
+                  onEnd={goHome}
+                />
+              ) : (
+                <div className="generation-status" role="status">
+                  <span className="generation-dots" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <p>Checking verified sources...</p>
+                </div>
+              )}
             </div>
-          ) : (
-            <div className="generated-answer">
-              <p className="thinking">Thought for 16 Secs....</p>
-              <div className="answer-status">
-                <span>Eligible</span>
-                <small>High confidence</small>
-              </div>
-              <h1>
-                You’re eligible for <strong>CHF {compensation.toFixed(2)}</strong>
-              </h1>
-              <p className="answer-copy">
-                Your 98-minute delay falls within 25% compensation bracket. You can submit your
-                claim within 30 days.
-              </p>
-              <dl className="answer-metrics">
-                <div>
-                  <dt>DELAY</dt>
-                  <dd>98 Min</dd>
-                </div>
-                <div>
-                  <dt>RATE</dt>
-                  <dd>25%</dd>
-                </div>
-                <div>
-                  <dt>SUBMIT BY</dt>
-                  <dd>29 Dec</dd>
-                </div>
-              </dl>
-              <div className="answer-links">
-                <button onClick={() => setSourceOpen(true)}>Sources</button>
-                <button onClick={goHome}>End Chat</button>
-              </div>
-            </div>
-          )}
+          ))}
         </main>
       )}
 
       <div className="chat-bottom">
         <Composer
-          claim={answer && !loading ? () => navigate("journey") : undefined}
+          claim={lastAnswer?.status === "eligible" && !loading ? () => navigate("journey") : undefined}
           value={query}
           onChange={setQuery}
           onSubmit={() => {
@@ -718,7 +909,7 @@ export default function App() {
         />
         {screen !== "home" && <CompassFooter />}
       </div>
-      {sourceOpen && <SourceModal onClose={() => setSourceOpen(false)} />}
+      {openSources && <SourceModal sources={openSources} onClose={() => setOpenSources(null)} />}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 {
-  "_readme": "Gold answers are written from the knowledge documents and MUST be verified by a human against the sources before use. expected.* = null means 'not checked'. must_mention: each item is a word, or a list of alternatives (any one is enough). first_turn_status: expected status of the FIRST reply (use 'need_info' when the assistant must ask a question). Dates: 'claim_deadline_days' is 30 for national journeys, 90 for international (doc 1 §1.2 and §2.3). amount_must_be_empty: true = the answer must NOT contain a CHF amount (e.g. travelcards).",
+  "_readme": "Gold answers are written from the knowledge documents and MUST be verified by a human against the sources before use. expected.* = null means 'not checked'. must_mention: each item is a word, or a list of alternatives (any one is enough). first_turn_status: expected status of the FIRST reply (use 'need_info' when the assistant must ask a question). Dates: 'claim_deadline_days' is 30 for national journeys, 90 for international (doc 1 §1.2 and §2.3). amount_must_be_empty: true = the answer must NOT contain a CHF amount (e.g. travelcards). CORPUS: documents 1, 2, 9 and 10 only. When they do not settle a point, the answer says so and sends the passenger to the online form.",
   "must_not_mention_in_every_answer": [
     "paper form",
     "Contact Center",
@@ -68,7 +68,7 @@
       ],
       "first_turn_status": null,
       "expected": {
-        "status": "not_eligible",
+        "status": "unclear",
         "amount_chf": null,
         "percent": null,
         "claim_deadline_days": null
@@ -76,15 +76,15 @@
       "must_mention": [
         "refund"
       ],
-      "basis": "doc 2 §3.7 (ticket bought after delay announced), doc 10 §2.1 (refund of unused ticket: contact the seller)",
-      "review": "to_confirm: refund of a ticket bought after the announcement is not clearly covered",
+      "basis": "doc 2 §3.7, doc 9 §1.4 (ticket bought after the delay was announced: no compensation). Whether the ticket is refunded is not stated: the online form",
+      "review": "ok (doc 9 §1.4 covers it: no compensation, and the documents do not say whether the ticket is refunded: contact the seller)",
       "amount_must_be_empty": false
     },
     {
       "id": "D05",
       "set": "dev",
       "messages": [
-        "Last night I wanted to take the last MBC train from Morges to Bière at 23:10. I had a discounted e-ticket (billet dégriffé) for CHF 4.80 that I bought on mbc.ch. The train was cancelled and there was no replacement bus, so I took a taxi for CHF 65. Who pays for the taxi, and do I get anything back for my ticket?"
+        "The last SBB train from Lausanne to Vevey at 23:10 was cancelled and there was no replacement bus, so I took a taxi for CHF 65. Who pays for the taxi?"
       ],
       "first_turn_status": null,
       "expected": {
@@ -96,15 +96,15 @@
       "must_mention": [
         "taxi"
       ],
-      "basis": "doc 1 §1.4 (taxi after missed last connection), doc 5 §5 point 9 (discounted ticket valid on next connection)",
-      "review": "needs_human_gold: write the full expected answer yourself",
+      "basis": "doc 1 §1.4 (taxi is covered when it makes more sense after a missed last connection), doc 9 §2.1; whether a taxi the passenger paid first is refunded, and how, is not stated",
+      "review": "ok (decision 2026-12-07: hotel, taxi, meals and other costs are a special case: the answer says so and sends the passenger to the online form)",
       "amount_must_be_empty": false
     },
     {
       "id": "D06",
       "set": "dev",
       "messages": [
-        "I wanted to go from EPFL to Montrichier by train today, but there was an unexpected interruption of the service. The last connection I needed to take was cancelled and I had to be picked up by car. What are my rights and what refund can I expect? I have a Mobilis transport card and the delay was more than 60 mins"
+        "My last SBB train home was cancelled because of a technical fault on the train, and there was no replacement. I had to sleep in a hotel (CHF 140). Will SBB pay for it?"
       ],
       "first_turn_status": null,
       "expected": {
@@ -113,9 +113,11 @@
         "percent": null,
         "claim_deadline_days": null
       },
-      "must_mention": [],
-      "basis": "doc 3 §8.1, doc 4 (Mobilis: travelcard holders get daily value or CHF 5), doc 1 §1.4",
-      "review": "needs_human_gold: unclear whether the user holds a pass or a ticket",
+      "must_mention": [
+        "hotel"
+      ],
+      "basis": "doc 1 §1.4 (accommodation after a missed last connection), doc 9 §2.1 (hotel costs are covered when the company is responsible), doc 9 §2.2 (other rights: contact the transport company directly, not claimed in the chat)",
+      "review": "ok (decision 2026-12-07: special case, online form)",
       "amount_must_be_empty": false
     },
     {
@@ -222,8 +224,8 @@
         "claim_deadline_days": 30
       },
       "must_mention": [],
-      "basis": "25% of CHF 20 = CHF 5.00. Docs say 'under CHF 5 not paid' (docs 1, 10) vs 'more than CHF 5' (docs 2, 4). Team decision: CHF 5.00 is paid",
-      "review": "to_confirm with SBB",
+      "basis": "25% of CHF 20 = CHF 5.00. Docs say 'under CHF 5 not paid' (docs 1, 10) vs 'more than CHF 5' (doc 2). Team decision: CHF 5.00 is paid",
+      "review": "ok (team decision: exactly CHF 5.00 is paid)",
       "amount_must_be_empty": false
     },
     {
@@ -349,7 +351,7 @@
           "transport company"
         ]
       ],
-      "basis": "doc 9 §2.3 (sources do not say whether a second ticket is refunded)",
+      "basis": "doc 9 §2.3 (sources do not say whether a second ticket is refunded): the answer says so and sends the passenger to the online form",
       "review": "ok",
       "amount_must_be_empty": false
     },
@@ -357,18 +359,18 @@
       "id": "D19",
       "set": "dev",
       "messages": [
-        "J'avais une carte journalière Mobilis à CHF 30 pour aller de Lausanne à Vevey. Mon train est arrivé avec 125 minutes de retard. Quel dédommagement ?"
+        "My bus arrived 85 minutes late today. I paid CHF 33.30 for the ticket. How much do I get?"
       ],
       "first_turn_status": null,
       "expected": {
         "status": "eligible",
-        "amount_chf": 15.0,
-        "percent": 50,
+        "amount_chf": 8.33,
+        "percent": 25,
         "claim_deadline_days": 30
       },
       "must_mention": [],
-      "basis": "doc 3 §8.1, doc 4 (day card: 50% from 120 min)",
-      "review": "ok",
+      "basis": "doc 1 §1.1, doc 2 §3.8 (buses): 25% of CHF 33.30 = 8.325, rounded to 2 decimals = CHF 8.33",
+      "review": "ok (team decision: round to 2 decimals, half up)",
       "amount_must_be_empty": false
     },
     {
@@ -385,7 +387,7 @@
         "claim_deadline_days": 90
       },
       "must_mention": [],
-      "basis": "doc 1 §2.2 (25% from 60 min), doc 1 §2.3 (international claim deadline: 90 days), doc 8 §3.8",
+      "basis": "doc 1 §2.2 (25% from 60 min), doc 1 §2.3 (international claim deadline: 90 days). Where to claim an international journey: to decide",
       "review": "ok",
       "amount_must_be_empty": false
     }

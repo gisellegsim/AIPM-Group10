@@ -27,3 +27,6 @@ logs/
 __pycache__/
 *.pyc
 .venv/
+
+# Output of run_cases.py
+backend/eval/last_run.txt
