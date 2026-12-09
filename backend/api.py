@@ -246,10 +246,10 @@ TICKET_NAMES = {"single_ticket": "Single ticket", "travelcard": "Travelcard"}
 
 # Hotel, taxi, meals, refunds...: always the same message, whatever the model wrote.
 SPECIAL_CASE_TEXT = {
-    "English": "This is a special case (for example a hotel, taxi, meal or ticket refund) that needs a more precise explanation of your situation. Please contact SBB directly through the online form.",
-    "French": "Il s'agit d'un cas particulier (par exemple un hôtel, un taxi, un repas ou un remboursement de billet) qui nécessite une explication plus précise de votre situation. Merci de contacter directement les CFF via le formulaire en ligne.",
-    "German": "Dies ist ein Sonderfall (zum Beispiel Hotel, Taxi, Mahlzeit oder Rückerstattung eines Billetts), der eine genauere Erklärung Ihrer Situation erfordert. Bitte wenden Sie sich direkt über das Online-Formular an die SBB.",
-    "Italian": "Si tratta di un caso particolare (ad esempio hotel, taxi, pasto o rimborso del biglietto) che richiede una spiegazione più precisa della vostra situazione. Vi preghiamo di contattare direttamente le FFS tramite il modulo online.",
+    "English": "This is a special case that needs a more precise explanation of your situation. Please contact SBB directly through the online form.",
+    "French": "Il s'agit d'un cas particulier qui nécessite une explication plus précise de votre situation. Merci de contacter directement les CFF via le formulaire en ligne.",
+    "German": "Dies ist ein Sonderfall, der eine genauere Erklärung Ihrer Situation erfordert. Bitte wenden Sie sich direkt über das Online-Formular an die SBB.",
+    "Italian": "Si tratta di un caso particolare che richiede una spiegazione più precisa della vostra situazione. Vi preghiamo di contattare direttamente le FFS tramite il modulo online.",
 }
 
 

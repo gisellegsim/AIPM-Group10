@@ -55,11 +55,11 @@ def _claude(messages):
         {
             "model": os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5"),
             "messages": messages,
-            "temperature": 0,
-            "max_tokens": 2000,
+            "max_tokens": 4000,
         },
     )
-    return data["content"][0]["text"]
+    # the answer can start with other blocks (for example "thinking"): keep only the text ones
+    return "".join(block.get("text", "") for block in data["content"] if block.get("type") == "text")
 
 
 def _key(name):
