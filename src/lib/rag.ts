@@ -82,6 +82,9 @@ export const mockRagClient: RagClient = {
   async ask(request) {
     await new Promise((resolve) => window.setTimeout(resolve, 650));
     const delay = Number(request.message.match(/(\d+)\s*(?:minute|min)/i)?.[1] ?? 97);
+    const [threshold, rate] = delay >= 120 ? [120, 50] : [60, 25];
+    const sourceDocument = "Delays and cancellations in Switzerland: national passenger rights";
+    const sourceUrl = "https://www.sbb.ch/en/help-and-contact/refunds-compensation/compensation.html";
 
     return {
       messageId: crypto.randomUUID(),
@@ -110,12 +113,19 @@ export const mockRagClient: RagClient = {
       sources: [
         {
           id: "sbb-passenger-rights-4.2",
-          title: "25% compensation after 60 minutes",
-          document: "Delays and cancellations in Switzerland: national passenger rights",
-          url: "https://www.sbb.ch/en/help-and-contact/refunds-compensation/compensation.html",
-          section: "How much compensation can I receive?",
-          excerpt:
-            "For a delay of 60 minutes or more, you will receive 25% of the ticket price in compensation.",
+          title: `${rate}% compensation after ${threshold} minutes`,
+          document: sourceDocument,
+          url: sourceUrl,
+          section: "Compensation amounts",
+          excerpt: `For a delay of ${threshold} minutes or more, you will receive ${rate}% of the ticket price in compensation.`,
+        },
+        {
+          id: "sbb-passenger-rights-claim-deadline",
+          title: "How to claim compensation",
+          document: sourceDocument,
+          url: sourceUrl,
+          section: "How to claim compensation",
+          excerpt: "If you are entitled to compensation, please complete the online claim form no later than 30 days after your journey.",
         },
       ],
       elapsedSeconds: 0.7,

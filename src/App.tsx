@@ -138,7 +138,7 @@ function AnswerView({
 }: {
   answer: ChatAnswer;
   canClaim: boolean;
-  onSources: (sources: RagSource[]) => void;
+  onSources: (answer: ChatAnswer) => void;
   onEnd: () => void;
 }) {
   const L = labelsFor(answer.language);
@@ -215,7 +215,7 @@ function AnswerView({
           </a>
         )}
         {answer.sources.length > 0 && (
-          <button onClick={() => onSources(answer.sources)}>{L.sources}</button>
+          <button onClick={() => onSources(answer)}>{L.sources}</button>
         )}
         <button onClick={onEnd}>{L.endChat}</button>
       </div>
@@ -357,19 +357,53 @@ function StatusTrack() {
   );
 }
 
-function SourceModal({ sources, onClose }: { sources: RagSource[]; onClose: () => void }) {
+function SourceExcerpt({ text, rate }: { text: string; rate: number | null }) {
+  const minutes = rate === 25 ? "60" : rate === 50 ? "120" : "(?:60|120)";
+  const percent = rate === 25 || rate === 50 ? String(rate) : "(?:25|50)";
+  const highlights = new RegExp(
+    `((?:no later than |within |up to )?\\b(?:30|90)\\s+days?\\s+after\\s+(?:(?:your|the)\\s+)?(?:journey|trip|travel)\\b|\\b${minutes}[\\s-]+(?:minutes?|mins?)\\b(?:\\s+or\\s+more)?|\\b${percent}(?:\\s*%|\\s+per\\s*cent\\b))`,
+    "gi",
+  );
   return (
-    <div className="source-overlay" onMouseDown={onClose}>
-      <section
-        className="source-sheet"
-        aria-modal="true"
-        role="dialog"
-        onMouseDown={(event) => event.stopPropagation()}
-      >
+    <p className="source-highlight">
+      {text.split(highlights).map((part, index) =>
+        index % 2 ? (
+          <mark className="rounded-sm bg-[#ffe39b] font-semibold text-[#352200]" key={index}>
+            {part}
+          </mark>
+        ) : part,
+      )}
+    </p>
+  );
+}
+
+function SourceModal({ answer, onClose }: { answer: ChatAnswer; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const { sources, percent } = answer;
+  useEffect(() => {
+    const element = dialog.current;
+    element?.showModal();
+    return () => element?.close();
+  }, []);
+
+  return (
+    <dialog
+      ref={dialog}
+      className="source-overlay"
+      aria-labelledby="source-title"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+    >
+      <section className="source-sheet">
         <div className="source-sheet-head">
           <div>
             <small>SOURCES USED FOR THIS ANSWER</small>
-            <h2>{sources.length === 1 ? sources[0].document : "Passenger rights"}</h2>
+            <h2 id="source-title">{sources.length === 1 ? sources[0].document : "Passenger rights"}</h2>
           </div>
           <CloseButton onClick={onClose} />
         </div>
@@ -377,7 +411,7 @@ function SourceModal({ sources, onClose }: { sources: RagSource[]; onClose: () =
           <article key={source.id}>
             <h3>{source.section || source.title}</h3>
             {source.document !== (source.section || source.title) && <strong>{source.document}</strong>}
-            {source.excerpt && <p className="source-highlight">{source.excerpt}</p>}
+            {source.excerpt && <SourceExcerpt text={source.excerpt} rate={percent} />}
             {source.url && (
               <p>
                 <a className="source-link" href={source.url} target="_blank" rel="noreferrer">
@@ -388,7 +422,58 @@ function SourceModal({ sources, onClose }: { sources: RagSource[]; onClose: () =
           </article>
         ))}
       </section>
-    </div>
+    </dialog>
+  );
+}
+
+function TicketEntry({ photo, onPhoto }: { photo: File | null; onPhoto: (photo: File | null) => void }) {
+  const picker = useRef<HTMLInputElement>(null);
+  const camera = useRef<HTMLButtonElement>(null);
+  return (
+    <>
+      <div className="relative">
+        <input className="final-field ticket-number" aria-label="Enter ticket number" placeholder="Enter Ticket Number" />
+        <input
+          ref={picker}
+          type="file"
+          accept="image/*"
+          capture="environment"
+          hidden
+          onChange={(event) => {
+            const file = event.currentTarget.files?.[0];
+            if (file) onPhoto(file);
+            event.currentTarget.value = "";
+          }}
+        />
+        <button
+          ref={camera}
+          className="absolute inset-y-1 right-1 grid min-w-11 place-items-center rounded-xl text-[#e5e5e5] hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white"
+          type="button"
+          aria-label={photo ? "Replace ticket or ID photo" : "Take a photo of your ticket or ID card"}
+          onClick={() => picker.current?.click()}
+        >
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round">
+            <path d="M5 6h3l1.5-2h5L16 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" />
+            <circle cx="12" cy="13" r="3.5" />
+          </svg>
+        </button>
+      </div>
+      <div role="status">
+        {photo && <p className="mt-2 text-sm text-[#bdbdbd]">Photo selected. It won’t be uploaded.</p>}
+      </div>
+      {photo && (
+        <button
+          type="button"
+          className="min-h-11 rounded text-sm underline focus-visible:outline-2 focus-visible:outline-white"
+          onClick={() => {
+            onPhoto(null);
+            camera.current?.focus();
+          }}
+        >
+          Remove photo
+        </button>
+      )}
+    </>
   );
 }
 
@@ -440,11 +525,14 @@ export default function App() {
     detail: "13.10.2026 • 97 min delay • IR 90",
     amount: "CHF 9.60",
   });
-  const [openSources, setOpenSources] = useState<RagSource[] | null>(null);
+  const [openSources, setOpenSources] = useState<ChatAnswer | null>(null);
   const [method, setMethod] = useState<RefundMethod>("wallet");
   const [iban, setIban] = useState("");
   const [accountHolder, setAccountHolder] = useState("");
   const [consent, setConsent] = useState(false);
+  const [consentNotice, setConsentNotice] = useState(false);
+  const consentInput = useRef<HTMLInputElement>(null);
+  const [ticketPhoto, setTicketPhoto] = useState<File | null>(null);
   const [journeyPicker, setJourneyPicker] = useState(false);
   const lastTurnRef = useRef<HTMLDivElement>(null);
 
@@ -483,6 +571,9 @@ export default function App() {
     setLoading(false);
     setTurns([]);
     setQuery("");
+    setConsent(false);
+    setConsentNotice(false);
+    setTicketPhoto(null);
     conversationId.current = crypto.randomUUID(); // a new chat starts a new conversation
   };
 
@@ -661,12 +752,18 @@ export default function App() {
           Confirm your <strong>Ticket</strong>
         </StepHeading>
         <p className="step-description ticket-copy">
-          We found a valid <u>Half Fare Travelcard</u>. Used a different ticket? Upload your ticket
-          details below.
+          We found a valid <u>Half Fare Travelcard</u>. Used a different ticket? Enter your ticket
+          number or take a photo below.
         </p>
-        <img className="swisspass" src="/assets/5637e.png" alt="Bianchi Matteo SwissPass" />
+        <img
+          className="swisspass"
+          src="/assets/5637e.png"
+          alt="Bianchi Matteo SwissPass"
+          onError={(event) => { event.currentTarget.hidden = true; }}
+        />
+        <p className="swisspass-fallback text-sm text-[#bdbdbd]">SwissPass image unavailable.</p>
         <p className="or-label">or</p>
-        <input className="final-field" placeholder="Enter Ticket Number" />
+        <TicketEntry photo={ticketPhoto} onPhoto={setTicketPhoto} />
       </ClaimShell>
     );
   }
@@ -745,6 +842,12 @@ export default function App() {
         key={screen}
         active={3}
         action={() => {
+          if (!consent) {
+            setConsentNotice(true);
+            consentInput.current?.focus();
+            return;
+          }
+          setTicketPhoto(null);
           setSubmitted({
             caseId: newCaseId(),
             route: routeLabel,
@@ -755,8 +858,10 @@ export default function App() {
         }}
         actionLabel="Submit Claim"
         centeredAction
-        disabled={!consent}
-        onBack={() => navigate("payment")}
+        onBack={() => {
+          setConsentNotice(false);
+          navigate("payment");
+        }}
         onClose={goHome}
       >
         <StepHeading step={4}>
@@ -772,14 +877,26 @@ export default function App() {
         </dl>
         <label className="final-consent">
           <input
+            ref={consentInput}
             checked={consent}
-            onChange={(event) => setConsent(event.target.checked)}
+            aria-describedby={consentNotice ? "consent-notice" : undefined}
+            onChange={(event) => {
+              setConsent(event.target.checked);
+              setConsentNotice(false);
+            }}
             type="checkbox"
           />
           <span>
             I hereby confirm that all the information given in this claim is true and complete.
           </span>
         </label>
+        <div role="alert">
+          {consentNotice && (
+            <p id="consent-notice" className="mt-2 rounded-md border border-[#a94c4c] bg-[#381919] px-3 py-2 text-sm text-[#ffd0d0]">
+              Select the confirmation checkbox before submitting your claim.
+            </p>
+          )}
+        </div>
       </ClaimShell>
     );
   }
@@ -909,7 +1026,7 @@ export default function App() {
         />
         {screen !== "home" && <CompassFooter />}
       </div>
-      {openSources && <SourceModal sources={openSources} onClose={() => setOpenSources(null)} />}
+      {openSources && <SourceModal answer={openSources} onClose={() => setOpenSources(null)} />}
     </div>
   );
 }
