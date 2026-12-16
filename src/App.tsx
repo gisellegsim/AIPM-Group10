@@ -112,15 +112,17 @@ function PrimaryButton({
   onClick,
   centered,
   disabled,
+  dimmed,
 }: {
   children: React.ReactNode;
   onClick: () => void;
   centered?: boolean;
   disabled?: boolean;
+  dimmed?: boolean;
 }) {
   return (
     <button
-      className={`final-primary ${centered ? "centered" : ""}`}
+      className={`final-primary ${centered ? "centered" : ""} ${dimmed ? "dimmed" : ""}`}
       disabled={disabled}
       onClick={onClick}
     >
@@ -305,6 +307,7 @@ function ClaimShell({
   onClose,
   disabled,
   centeredAction,
+  dimmedAction,
 }: {
   active: number;
   children: React.ReactNode;
@@ -314,6 +317,7 @@ function ClaimShell({
   onClose: () => void;
   disabled?: boolean;
   centeredAction?: boolean;
+  dimmedAction?: boolean;
 }) {
   return (
     <div className="final-screen claim-screen">
@@ -326,7 +330,7 @@ function ClaimShell({
         </button>
       )}
       <div className="claim-bottom">
-        <PrimaryButton centered={centeredAction} disabled={disabled} onClick={action}>
+        <PrimaryButton centered={centeredAction} disabled={disabled} dimmed={dimmedAction} onClick={action}>
           {actionLabel}
         </PrimaryButton>
         <CompassFooter />
@@ -858,6 +862,7 @@ export default function App() {
         }}
         actionLabel="Submit Claim"
         centeredAction
+        dimmedAction={!consent}
         onBack={() => {
           setConsentNotice(false);
           navigate("payment");
