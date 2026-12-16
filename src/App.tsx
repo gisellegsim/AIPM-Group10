@@ -372,9 +372,9 @@ function SourceExcerpt({ text, rate }: { text: string; rate: number | null }) {
     <p className="source-highlight">
       {text.split(highlights).map((part, index) =>
         index % 2 ? (
-          <mark className="rounded-sm bg-[#ffe39b] font-semibold text-[#352200]" key={index}>
+          <span className="text-red-700" key={index}>
             {part}
-          </mark>
+          </span>
         ) : part,
       )}
     </p>
