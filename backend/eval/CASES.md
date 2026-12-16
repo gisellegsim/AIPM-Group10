@@ -1,4 +1,4 @@
-# Evaluation cases (30)
+# Evaluation cases (50)
 
 Corpus: documents 1, 2, 9 and 10 only. When they do not settle a point, the answer says so and sends the passenger to the online form.
 
@@ -30,7 +30,7 @@ Do not tune prompts or rules on the TEST cases: run them once at the end.
 | D19 | My bus arrived 85 minutes late today. I paid CHF 33.30 for the ticket. How much do I get? | eligible · CHF 8.33 · 25% · 30 days | doc 1 §1.1, doc 2 §3.8 (buses): 25% of CHF 33.30 = 8.325, rounded to 2 decimals = CHF 8.33 | ok (team decision: round to 2 decimals, half up) |
 | D20 | My EuroCity from Zurich to Munich arrived 75 minutes late. I paid CHF 90 for a single ticket on SBB. What can I claim? | eligible · CHF 22.50 · 25% · 90 days | doc 1 §2.2 (25% from 60 min), doc 1 §2.3 (international claim deadline: 90 days). Where to claim an international journey: to decide | ok |
 
-## Test set (10)
+## Test set (30)
 
 | ID | Question | Expected | Basis | Review |
 |---|---|---|---|---|
@@ -43,4 +43,24 @@ Do not tune prompts or rules on the TEST cases: run them once at the end.
 | T07 | My train was 75 minutes late and I have a Half-Fare card. How much compensation do I get? | asks a question (need_info) | the ticket price is missing: the assistant must ask | ok |
 | T08 | A landslide closed the line and my last train home was cancelled. Will SBB pay for my hotel? | mentions: hotel, not responsible/not covered/no entitlement | doc 10 §2.4, doc 9 §2.1 (no hotel costs when the company is not responsible, e.g. natural disaster) | ok |
 | T09 | My train was cancelled and I had to wait 3 hours at the station. I bought dinner there for CHF 25. Will SBB refund the dinner? | free-form (see basis) | doc 1 §1.6 (meals and drinks are provided in proportion to the waiting time when available). Refunding a meal the passenger paid is not stated: the online form | to_confirm: check that doc 1 §1.6 really leaves this open |
-
+| T10 | Mein IC von Zürich nach Bern ist heute mit 70 Minuten Verspätung angekommen. Mein Einzelbillett hat CHF 52 gekostet. Wie viel Entschädigung bekomme ich? | eligible · CHF 13.00 · 25% · 30 days | doc 1 §1.1 (25% of CHF 52) | ok |
+| T11 | Il mio treno da Lugano a Zurigo è arrivato oggi con 135 minuti di ritardo. Ho pagato il biglietto CHF 68. Quanto mi spetta? | eligible · CHF 34.00 · 50% · 30 days | doc 1 §1.1 (50% of CHF 68) | ok |
+| T12 | Mein Zug von Basel nach Genf hatte heute genau 120 Minuten Verspätung. Das Billett kostete CHF 75. Was bekomme ich? | eligible · CHF 37.50 · 50% · 30 days | doc 9 §1.1, doc 1 §1.1 (exactly 120 min counts: 50% of CHF 75) | ok |
+| T13 | Il mio treno da Locarno a Lucerna è arrivato oggi con esattamente 60 minuti di ritardo. Il biglietto costava CHF 48. Ho diritto a un indennizzo? | eligible · CHF 12.00 · 25% · 30 days | doc 9 §1.1, doc 1 §1.1 (exactly 60 min counts: 25% of CHF 48) | ok |
+| T14 | Mein Zug von Luzern nach Zürich hatte heute 59 Minuten Verspätung. Mein Billett kostete CHF 26. Habe ich Anspruch auf eine Entschädigung? | not_eligible | doc 1 §1.1 (from 60 min): 59 min is below the threshold | ok |
+| T15 | Oggi il mio treno da Zurigo a Lugano è arrivato con 75 minuti di ritardo a causa di una frana. Ho pagato CHF 72. La frana cambia qualcosa? | eligible · CHF 18.00 · 25% · 30 days | doc 2 §3.6, doc 9 §2.1 (compensation is owed whatever the cause: 25% of CHF 72) | ok |
+| T16 | Mon train de Lausanne à Vevey a eu 75 minutes de retard aujourd'hui. Mon billet m'a coûté CHF 18. Est-ce que je reçois quelque chose ? | not_eligible | doc 1 §1.1: 25% of CHF 18 = CHF 4.50, under CHF 5 is not paid | ok |
+| T17 | Il mio treno da Airolo a Lugano è arrivato oggi con 65 minuti di ritardo. Ho pagato il biglietto CHF 20. Quanto ricevo? | eligible · CHF 5.00 · 25% · 30 days | doc 1 §1.1 (25% of CHF 20 = CHF 5.00; team decision: exactly CHF 5.00 is paid) | ok |
+| T18 | Ich habe ein Halbtax. Mein Zug von Bern nach Zürich hatte heute 95 Minuten Verspätung. Für das Billett habe ich mit dem Halbtax CHF 46.70 bezahlt. Wie viel bekomme ich? | eligible · CHF 11.68 · 25% · 30 days | doc 2 §3.4, doc 1 §1.1 (price actually paid: 25% of CHF 46.70 = 11.675, rounded to CHF 11.68) | ok |
+| T19 | Vor sieben Wochen war mein Zug von St. Gallen nach Zürich 90 Minuten zu spät. Das Billett kostete CHF 30. Kann ich noch eine Entschädigung verlangen? | not_eligible · 30 days | doc 1 §1.2, doc 9 §1.2 (national journey: claim within 30 days) | ok |
+| T20 | Ho un abbonamento generale (AG). Il mio treno da Lugano a Bellinzona stamattina aveva 85 minuti di ritardo. Cosa mi spetta? | eligible · no amount · 30 days | doc 10 §1.2, doc 1 §1.1 (travelcard holders: pro rata daily value or CHF 5; amount not computable) | ok |
+| T21 | Meine Seilbahn auf den Titlis hatte heute 90 Minuten Verspätung. Das Ticket kostete CHF 96. Bekomme ich eine Entschädigung? | not_eligible | doc 2 §1 and §3.8, doc 9 §1.3 (no compensation for cable railways) | ok |
+| T22 | Mon bateau de Lausanne à Montreux a eu 70 minutes de retard aujourd'hui. Mon billet coûtait CHF 25. Ai-je droit à une compensation ? | not_eligible | doc 2 §1 and §3.8, doc 9 §1.3 (no compensation for boats) | ok |
+| T23 | Il mio EuroCity da Milano a Zurigo è arrivato oggi con 80 minuti di ritardo. Ho pagato CHF 64 per un biglietto semplice sul sito FFS. Cosa posso chiedere? | eligible · CHF 16.00 · 25% · 90 days | doc 1 §2.2 and §2.3 (international journey: 25% of CHF 64, claim within 90 days) | ok |
+| T24 | Il y a quatre mois, mon EuroCity de Zurich à Munich est arrivé avec 100 minutes de retard. J'avais payé CHF 85. Puis-je encore demander une indemnisation ? | not_eligible · 90 days | doc 1 §2.3, doc 9 §1.2 (international journey: claim within 90 days; four months is too late) | ok |
+| T25 | This morning the SBB app already showed that my train from Bern to Basel would be about 80 minutes late. I bought my ticket after that for CHF 41 and travelled anyway. I arrived 80 minutes late. Can I get compensation? | not_eligible | doc 2 §3.7, doc 9 §1.4 (no compensation when the ticket was bought after the delay was announced) | ok |
+| T26 | My train from Zurich to Chur was going to be 100 minutes late, so I didn't travel and went home. I had bought the ticket before the delay for CHF 46. Do I get compensation? | not_eligible · mentions: refund/refunded | doc 9 §1.4, doc 10 §2.1 (journey not made: no compensation; a refund of the unused ticket is a different right) | ok |
+| T27 | Mon dernier train de Genève à Sion a été supprimé à cause d'une panne de locomotive, sans solution de remplacement. J'ai dû payer un hôtel CHF 130. Les CFF vont-ils me le rembourser ? | mentions: hôtel/hotel · special case, online form | doc 1 §1.4, doc 10 §2.3, doc 9 §2.1 and §2.2 (hotel is another right, claimed from the transport company; product decision: special case, online form) | ok |
+| T28 | L'ultimo treno da Lugano a Mendrisio è stato soppresso e non c'era un bus sostitutivo, quindi ho preso un taxi per CHF 55. Le FFS mi rimborsano il taxi? | mentions: taxi · special case, online form | doc 1 §1.4, doc 9 §2.2 (taxi is another right, claimed from the transport company; product decision: special case, online form) | ok |
+| T29 | Mein Zug von Bern nach Thun hatte heute 70 Minuten Verspätung. Was bekomme ich? → Das Billett hat CHF 22 gekostet. | first: asks a question; then eligible · CHF 5.50 · 25% · 30 days | first turn: the ticket price is missing, the assistant must ask; then doc 1 §1.1 (25% of CHF 22) | ok |
+| T30 | Il mio treno era in ritardo, posso avere un indennizzo? | asks a question (need_info) | delay, price and stations are missing: the assistant must ask | ok |

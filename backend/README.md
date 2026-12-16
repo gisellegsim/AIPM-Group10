@@ -133,7 +133,7 @@ Errors: `400` for an empty message, `502` when the model cannot be reached (the 
 
 ## Test cases
 
-`eval/cases_dev.json` has 20 development cases and `eval/cases_test.json` has 10 test cases. `eval/CASES.md` lists them with the expected result and the part of the documents that justifies it.
+`eval/cases_dev.json` has 20 development cases and `eval/cases_test.json` has 30 test cases (English, French, German and Italian). `eval/CASES.md` lists them with the expected result and the part of the documents that justifies it.
 
 - There is no automatic grading. Type each message in a **new conversation** (an old conversation can leak facts into the next case) and compare the result with `CASES.md`.
 - Use the development cases while changing prompts or rules. Run the test cases once, at the end: tuning on them would hide how the system behaves on new questions.
